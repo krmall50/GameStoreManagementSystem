@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 public class HibernateConfig {
     @Bean
     public static SessionFactory buildSessionFactory(){
-        org.hibernate.cfg.Configuration configuration = new Configuration().configure();
+        Configuration configuration = new Configuration().configure();
         Class<?>[] classes = {Game.class};
         for(Class<?> entity: classes){
             configuration.addAnnotatedClass(entity);

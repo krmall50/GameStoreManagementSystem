@@ -9,11 +9,12 @@
     <session-factory>
 
         <!-- properties -->
-        <property name="connection.datasource">java:/comp/env/jdbc/MyDB</property>
-        <property name="show_sql">false</property>
+<!--        <property name="connection.datasource">java:/comp/env/jdbc/MyDB</property>-->
+        <property name="show_sql">true</property>
 
-        <property name="jta.UserTransaction">java:comp/UserTransaction</property>
+<!--        <property name="jta.UserTransaction">java:comp/UserTransaction</property>-->
         <property name="hibernate.current_session_context_class">thread</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
 
 
         <!-- cache settings -->

@@ -32,6 +32,14 @@
       <artifactId>hibernate-validator</artifactId>
       <version>9.2.0.Final</version>
     </dependency>
+    <!-- Source: https://mvnrepository.com/artifact/jakarta.validation/jakarta.validation-api -->
+    <!-- Source: https://mvnrepository.com/artifact/jakarta.el/jakarta.el-api -->
+    <!-- Source: https://mvnrepository.com/artifact/org.glassfish.expressly/expressly -->
+    <dependency>
+      <groupId>org.glassfish.expressly</groupId>
+      <artifactId>expressly</artifactId>
+      <version>6.0.0</version>
+    </dependency>
     <!-- Source: https://mvnrepository.com/artifact/org.postgresql/postgresql -->
     <dependency>
       <groupId>org.postgresql</groupId>
