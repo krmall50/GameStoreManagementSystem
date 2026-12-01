@@ -1,5 +1,6 @@
 package com.krmall50.config;
 
+import com.krmall50.model.Category;
 import com.krmall50.model.Game;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistry;
@@ -13,7 +14,7 @@ public class HibernateConfig {
     @Bean
     public static SessionFactory buildSessionFactory(){
         Configuration configuration = new Configuration().configure();
-        Class<?>[] classes = {Game.class};
+        Class<?>[] classes = {Game.class, Category.class};
         for(Class<?> entity: classes){
             configuration.addAnnotatedClass(entity);
         }

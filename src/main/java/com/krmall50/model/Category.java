@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Component
 public class Category {
@@ -26,6 +29,9 @@ public class Category {
     public void setId(long id) {
         this.id = id;
     }
+
+    @OneToMany(mappedBy = "categoryId", cascade = CascadeType.ALL)
+    private List<Game> games = new ArrayList<>();
 
     public String getName() {
         return name;
