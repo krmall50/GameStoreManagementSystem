@@ -25,9 +25,11 @@ public class Game {
     @Column
     private int releaseYear;
 
+    @NotNull
     @ManyToOne
-    @JoinColumn(name = "categoryId", nullable = false)
+    @JoinColumn(name = "categoryId")
     private Category categoryId;
+
 
     public long getId() {
         return id;
