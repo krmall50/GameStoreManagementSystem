@@ -1,6 +1,7 @@
 package com.krmall50.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -10,18 +11,21 @@ import java.util.List;
 
 @Entity
 @Component
+@Table(name = "orders")
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private long id;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "customerId")
     private Customer customer;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
-    private List<Order> orders;
+    private List<OrderItem> orderItems;
 
+    @NotNull
     @Column
     private BigDecimal totalPrice;
 
@@ -74,11 +78,11 @@ public class Order {
         this.createdAt = createdAt;
     }
 
-    public List<Order> getOrders() {
-        return orders;
+    public List<OrderItem> getOrderItems() {
+        return orderItems;
     }
 
-    public void setOrders(List<Order> orders) {
-        this.orders = orders;
+    public void setOrderItems(List<OrderItem> orderItems) {
+        this.orderItems = orderItems;
     }
 }

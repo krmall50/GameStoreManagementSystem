@@ -1,6 +1,7 @@
 package com.krmall50.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -13,9 +14,11 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private long id;
 
+    @NotNull
     @Column
     private String name;
 
+    @NotNull
     @Column
     private String email;
 

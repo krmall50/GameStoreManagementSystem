@@ -1,9 +1,11 @@
 package com.krmall50.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Component
@@ -12,17 +14,21 @@ public class OrderItem {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private long id;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "orderId")
     private Order order;
 
-    @OneToOne
+    @NotNull
+    @ManyToOne
     @JoinColumn(name = "gameId")
     private Game game;
 
+    @NotNull
     @Column
     private int quantity;
 
+    @NotNull
     @Column
     private BigDecimal price;
 

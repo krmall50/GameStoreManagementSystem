@@ -16,6 +16,7 @@ public class Inventory {
     @JoinColumn(name = "gameId")
     private Game game;
 
+    @NotNull
     @Column
     private int quantity;
 

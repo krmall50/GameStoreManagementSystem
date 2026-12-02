@@ -26,20 +26,30 @@ public class Main
         game.setTitle("Game10");
         game.setPrice(new BigDecimal(3));
         game.setCategoryId(category);
-        game.setId(202);
+        game.setId(252);
         Inventory inventory = context.getBean(Inventory.class);
         inventory.setGame(game);
         inventory.setQuantity(600);
 
+        Customer customer = context.getBean(Customer.class);
+        customer.setId(5);
+        customer.setName("john");
+        customer.setEmail("tder@mail.ru");
+
+        Order order = context.getBean(Order.class);
+        order.setStatus(Status.STATUS1);
+        order.setCustomer(customer);
+        order.setTotalPrice(new BigDecimal(70));
+        order.setId(1);
+
         OrderItem orderItem = context.getBean(OrderItem.class);
         orderItem.setGame(game);
         orderItem.setPrice(new BigDecimal(6));
-        orderItem.setQuantity(2);
+        orderItem.setQuantity(6);
+        orderItem.setOrder(order);
 
-        Order order = context.getBean(Order.class);
-        order.s
 
-        sessionFactory.getCurrentSession().persist(inventory);
+        sessionFactory.getCurrentSession().persist(orderItem);
         tx.commit();
     }
 }

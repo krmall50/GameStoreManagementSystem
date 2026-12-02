@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Component
@@ -30,8 +31,8 @@ public class Game {
     @JoinColumn(name = "categoryId")
     private Category categoryId;
 
-    @OneToOne(mappedBy = "game", cascade = CascadeType.ALL)
-    private OrderItem orderItem;
+    @OneToMany(mappedBy = "game", cascade = CascadeType.ALL)
+    private List<OrderItem> orderItems;
 
     public long getId() {
         return id;
@@ -73,11 +74,11 @@ public class Game {
         this.categoryId = categoryId;
     }
 
-    public OrderItem getOrderItem() {
-        return orderItem;
+    public List<OrderItem> getOrderItems() {
+        return orderItems;
     }
 
-    public void setOrderItem(OrderItem orderItem) {
-        this.orderItem = orderItem;
+    public void setOrderItems(List<OrderItem> orderItems) {
+        this.orderItems = orderItems;
     }
 }
