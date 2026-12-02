@@ -3,9 +3,7 @@ package com.krmall50;
 import com.krmall50.config.ApplicationContextConfig;
 import com.krmall50.config.DatabaseConfig;
 import com.krmall50.config.HibernateConfig;
-import com.krmall50.model.Category;
-import com.krmall50.model.Game;
-import com.krmall50.model.Inventory;
+import com.krmall50.model.*;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.context.ApplicationContext;
@@ -32,6 +30,14 @@ public class Main
         Inventory inventory = context.getBean(Inventory.class);
         inventory.setGame(game);
         inventory.setQuantity(600);
+
+        OrderItem orderItem = context.getBean(OrderItem.class);
+        orderItem.setGame(game);
+        orderItem.setPrice(new BigDecimal(6));
+        orderItem.setQuantity(2);
+
+        Order order = context.getBean(Order.class);
+        order.s
 
         sessionFactory.getCurrentSession().persist(inventory);
         tx.commit();

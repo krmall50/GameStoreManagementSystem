@@ -30,6 +30,8 @@ public class Game {
     @JoinColumn(name = "categoryId")
     private Category categoryId;
 
+    @OneToOne(mappedBy = "game", cascade = CascadeType.ALL)
+    private OrderItem orderItem;
 
     public long getId() {
         return id;
@@ -69,5 +71,13 @@ public class Game {
 
     public void setCategoryId(Category categoryId) {
         this.categoryId = categoryId;
+    }
+
+    public OrderItem getOrderItem() {
+        return orderItem;
+    }
+
+    public void setOrderItem(OrderItem orderItem) {
+        this.orderItem = orderItem;
     }
 }
