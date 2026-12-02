@@ -31,7 +31,7 @@ public class Category {
     }
 
     @OneToMany(mappedBy = "categoryId", cascade = CascadeType.ALL)
-    private List<Game> games = new ArrayList<>();
+    private List<Game> games;
 
     public String getName() {
         return name;

@@ -3,6 +3,9 @@ package com.krmall50.model;
 import jakarta.persistence.*;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Component
 public class Customer {
@@ -15,6 +18,9 @@ public class Customer {
 
     @Column
     private String email;
+
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
+    List<Order> orders;
 
     public Customer() {
     }
