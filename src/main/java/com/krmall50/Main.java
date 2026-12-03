@@ -21,7 +21,8 @@ public class Main
         Game game = context.getBean(Game.class);
         GameRepository gameRepository = context.getBean(GameRepository.class);
 
-        long id = gameRepository.remove(gameRepository.find(1152));
-        System.out.println(id);
+        Game game1 = gameRepository.find(1202);
+        game1.setPrice(new BigDecimal(700));
+        gameRepository.findAll().forEach(s -> System.out.println(s.getTitle()));
     }
 }

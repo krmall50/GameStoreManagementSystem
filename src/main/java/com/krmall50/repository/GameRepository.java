@@ -6,9 +6,12 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@org.springframework.stereotype.Repository
+import java.util.List;
+
+@Repository
 public class GameRepository {
     private final SessionFactory sessionFactory;
 
@@ -33,7 +36,14 @@ public class GameRepository {
         return entity.getId();
     }
 
+    @Transactional
     public long update(Game entity) {
-        return 0;
+        sessionFactory.getCurrentSession().merge(entity);
+        return entity.getId();
+    }
+
+    @Transactional
+    public List<Game> findAll(){
+        return sessionFactory.getCurrentSession().createQuery("from Game", Game.class).list();
     }
 }
