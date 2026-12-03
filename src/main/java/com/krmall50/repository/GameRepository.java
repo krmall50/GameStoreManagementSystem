@@ -27,8 +27,10 @@ public class GameRepository {
         return entity.getId();
     }
 
+    @Transactional
     public long remove(Game entity) {
-        return 0;
+        sessionFactory.getCurrentSession().remove(entity);
+        return entity.getId();
     }
 
     public long update(Game entity) {
