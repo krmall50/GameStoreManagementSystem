@@ -1,0 +1,41 @@
+package com.krmall50.repository;
+
+import com.krmall50.model.Order;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.Collections;
+import java.util.List;
+
+@Repository
+@Transactional
+public class OrderRepository{
+    private final SessionFactory sessionFactory;
+
+    public OrderRepository(@Autowired SessionFactory sessionFactory){
+        this.sessionFactory = sessionFactory;
+    }
+    public Order find(long id) {
+        return sessionFactory.getCurrentSession().find(Order.class, id);
+    }
+
+    public long save(Order entity) {
+        sessionFactory.getCurrentSession().persist(entity);
+        return entity.getId();
+    }
+
+    public long remove(Order entity) {
+        sessionFactory.getCurrentSession().remove(entity);
+        return entity.getId();
+    }
+
+    public long update(Order entity) {
+        sessionFactory.getCurrentSession().merge(entity);
+        return entity.getId();
+    }
+
+    public List<Order> findAll() {
+        return sessionFactory.getCurrentSession().createQuery("FROM Order", Order.class).list();
+    }
+}
