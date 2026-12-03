@@ -2,11 +2,13 @@ package com.krmall50.repository;
 
 import com.krmall50.model.Customer;
 import org.hibernate.SessionFactory;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Transactional
+@Repository
 public class CustomerRepository{
     private final SessionFactory sessionFactory;
 
