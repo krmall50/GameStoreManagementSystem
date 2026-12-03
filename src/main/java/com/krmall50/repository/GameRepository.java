@@ -23,7 +23,8 @@ public class GameRepository {
 
     @Transactional
     public long save(Game entity) {
-        return 0;
+        sessionFactory.getCurrentSession().persist(entity);
+        return entity.getId();
     }
 
     public long remove(Game entity) {
