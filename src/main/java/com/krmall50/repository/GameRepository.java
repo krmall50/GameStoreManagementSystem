@@ -1,4 +1,36 @@
 package com.krmall50.repository;
 
-public class GameRepository implements Repository{
+import com.krmall50.model.Game;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+@org.springframework.stereotype.Repository
+public class GameRepository {
+    private final SessionFactory sessionFactory;
+
+    public GameRepository(@Autowired SessionFactory sessionFactory){
+        this.sessionFactory = sessionFactory;
+    }
+
+    @Transactional
+    public Game find(long id) {
+        return sessionFactory.getCurrentSession().find(Game.class, id);
+    }
+
+    @Transactional
+    public long save(Game entity) {
+        return 0;
+    }
+
+    public long remove(Game entity) {
+        return 0;
+    }
+
+    public long update(Game entity) {
+        return 0;
+    }
 }

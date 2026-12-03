@@ -1,10 +1,14 @@
 package com.krmall50.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -23,6 +27,7 @@ public class Game {
     @NotNull
     private BigDecimal price;
 
+    @Min(0)
     @Column
     private int releaseYear;
 
