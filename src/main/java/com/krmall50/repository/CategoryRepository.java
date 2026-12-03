@@ -1,0 +1,41 @@
+package com.krmall50.repository;
+
+import com.krmall50.model.Category;
+import org.hibernate.SessionFactory;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Collections;
+import java.util.List;
+
+@Transactional
+@Repository
+public class CategoryRepository{
+    private final SessionFactory sessionFactory;
+
+    public CategoryRepository(SessionFactory sessionFactory){
+        this.sessionFactory = sessionFactory;
+    }
+    public Category find(long id) {
+        return sessionFactory.getCurrentSession().find(Category.class, id);
+    }
+
+    public long save(Category entity) {
+        sessionFactory.getCurrentSession().persist(entity);
+        return entity.getId();
+    }
+
+    public long remove(Category entity) {
+        sessionFactory.getCurrentSession().remove(entity);
+        return entity.getId();
+    }
+
+    public long update(Category entity) {
+        sessionFactory.getCurrentSession().merge(entity);
+        return entity.getId();
+    }
+
+    public List<Category> findAll() {
+        return sessionFactory.getCurrentSession().createQuery("FROM Category", Category.class).list();
+    }
+}

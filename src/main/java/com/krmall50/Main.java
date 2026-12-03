@@ -4,6 +4,7 @@ import com.krmall50.config.ApplicationContextConfig;
 import com.krmall50.config.DatabaseConfig;
 import com.krmall50.config.HibernateConfig;
 import com.krmall50.model.*;
+import com.krmall50.repository.CategoryRepository;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.GameRepository;
 import org.hibernate.SessionFactory;
@@ -23,8 +24,10 @@ public class Main
         Customer customer = context.getBean(Customer.class);
         GameRepository gameRepository = context.getBean(GameRepository.class);
         CustomerRepository customerRepository = context.getBean(CustomerRepository.class);
+        CategoryRepository categoryRepository = context.getBean(CategoryRepository.class);
 
-        customerRepository.findAll().forEach(s -> System.out.println(s.getName()));
+
+        categoryRepository.findAll().forEach(s -> System.out.println(s.getName()));
 
 //        Game game1 = gameRepository.find(1202);
 //        game1.setPrice(new BigDecimal(700));
