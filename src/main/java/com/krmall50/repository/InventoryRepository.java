@@ -1,0 +1,42 @@
+package com.krmall50.repository;
+
+import com.krmall50.model.Inventory;
+import org.hibernate.SessionFactory;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Collections;
+import java.util.List;
+
+@Repository
+@Transactional
+public class InventoryRepository{
+    private final SessionFactory sessionFactory;
+
+    public InventoryRepository(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+
+    public Inventory find(long id) {
+        return sessionFactory.getCurrentSession().find(Inventory.class, id);
+    }
+
+    public Long save(Inventory entity) {
+        sessionFactory.getCurrentSession().persist(entity);
+        return entity.getId();
+    }
+
+    public Long remove(Inventory entity) {
+        sessionFactory.getCurrentSession().remove(entity);
+        return entity.getId();
+    }
+
+    public Long update(Inventory entity) {
+        sessionFactory.getCurrentSession().merge(entity);
+        return entity.getId();
+    }
+
+    public List<Inventory> findAll() {
+        return sessionFactory.getCurrentSession().createQuery("FROM Inventory", Inventory.class).list();
+    }
+}
