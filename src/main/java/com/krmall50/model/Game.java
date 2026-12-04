@@ -34,7 +34,7 @@ public class Game {
     @NotNull
     @ManyToOne
     @JoinColumn(name = "categoryId")
-    private Category categoryId;
+    private Category category;
 
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems;
@@ -71,12 +71,12 @@ public class Game {
         this.releaseYear = releaseYear;
     }
 
-    public Category getCategoryId() {
-        return categoryId;
+    public Category getCategory() {
+        return category;
     }
 
-    public void setCategoryId(Category categoryId) {
-        this.categoryId = categoryId;
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public List<OrderItem> getOrderItems() {

@@ -8,10 +8,7 @@ import com.krmall50.repository.CategoryRepository;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.GameRepository;
 import com.krmall50.repository.OrderRepository;
-import com.krmall50.service.CategoryService;
-import com.krmall50.service.CustomerService;
-import com.krmall50.service.GameService;
-import com.krmall50.service.OrderService;
+import com.krmall50.service.*;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.context.ApplicationContext;
@@ -28,16 +25,18 @@ public class Main
         Game game = context.getBean(Game.class);
         Customer customer = context.getBean(Customer.class);
         Order order = context.getBean(Order.class);
+        Inventory inventory = context.getBean(Inventory.class);
 
+        GameService gameService = context.getBean(GameService.class);
         CustomerService customerService = context.getBean(CustomerService.class);
         CategoryService categoryService = context.getBean(CategoryService.class);
         OrderService orderService = context.getBean(OrderService.class);
+        InventoryService inventoryService = context.getBean(InventoryService.class);
 
-        order.setCustomer(customerService.find(152));
-        order.setTotalPrice(new BigDecimal(9900));
+        inventory.setGame(gameService.find(1552L));
+        inventory.setQuantity(20);
 
-        orderService.save(order);
-
+        inventoryService.save(inventory);
 
 
     }

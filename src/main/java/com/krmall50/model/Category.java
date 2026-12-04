@@ -30,7 +30,7 @@ public class Category {
         this.id = id;
     }
 
-    @OneToMany(mappedBy = "categoryId", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
     private List<Game> games;
 
     public String getName() {

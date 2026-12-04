@@ -17,7 +17,7 @@ public class GameService {
         if (game == null) return null;
         if (game.getTitle() == null) return null;
         if (game.getPrice() == null) return null;
-        if (game.getCategoryId() == null) return null;
+        if (game.getCategory() == null) return null;
         return gameRepository.save(game);
     }
     public Game find(Long id){

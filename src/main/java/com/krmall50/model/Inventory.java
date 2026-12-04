@@ -18,7 +18,7 @@ public class Inventory {
 
     @NotNull
     @Column
-    private int quantity;
+    private Integer quantity;
 
     public Inventory() {
     }
@@ -39,7 +39,7 @@ public class Inventory {
         this.game = game;
     }
 
-    public int getQuantity() {
+    public Integer getQuantity() {
         return quantity;
     }
 
