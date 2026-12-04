@@ -8,6 +8,8 @@ import com.krmall50.repository.CategoryRepository;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.GameRepository;
 import com.krmall50.repository.OrderRepository;
+import com.krmall50.service.CategoryService;
+import com.krmall50.service.CustomerService;
 import com.krmall50.service.GameService;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -24,19 +26,17 @@ public class Main
         ApplicationContext context = new AnnotationConfigApplicationContext(ApplicationContextConfig.class);
         Game game = context.getBean(Game.class);
         Customer customer = context.getBean(Customer.class);
-        GameRepository gameRepository = context.getBean(GameRepository.class);
-        CustomerRepository customerRepository = context.getBean(CustomerRepository.class);
-        CategoryRepository categoryRepository = context.getBean(CategoryRepository.class);
-        OrderRepository orderRepository = context.getBean(OrderRepository.class);
+        customer.setName("John Doe");
+        customer.setEmail("joe@mail.ru");
 
-        GameService service = context.getBean(GameService.class);
+        Category category = context.getBean(Category.class);
+        category.setName("Cat2");
 
-//        orderRepository.findAll().forEach(s -> System.out.println(s.getId()));
-        Game game2 = context.getBean(Game.class);
-        game2.setId(1234L);
-        //Game game1 = service.find(1202L);
-        System.out.println(service.exists(game2));
-//        game1.setPrice(new BigDecimal(700));
-//        gameRepository.findAll().forEach(s -> System.out.println(s.getTitle()));
+        CustomerService customerService = context.getBean(CustomerService.class);
+        CategoryService categoryService = context.getBean(CategoryService.class);
+
+        categoryService.save(category);
+
+
     }
 }

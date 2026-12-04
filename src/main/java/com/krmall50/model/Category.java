@@ -14,7 +14,7 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
-    @Column
+    @Column(unique = true)
     @NotNull
     private String name;
 

@@ -19,13 +19,18 @@ public class Customer {
     private String name;
 
     @NotNull
-    @Column
+    @Column(unique = true)
     private String email;
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     List<Order> orders;
 
     public Customer() {
+    }
+
+    public Customer(String name, String email) {
+        this.name = name;
+        this.email = email;
     }
 
     public long getId() {
