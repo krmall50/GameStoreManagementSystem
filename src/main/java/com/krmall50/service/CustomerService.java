@@ -1,6 +1,7 @@
 package com.krmall50.service;
 
 import com.krmall50.model.Customer;
+import com.krmall50.model.Game;
 import com.krmall50.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,4 +25,20 @@ public class CustomerService {
         return customerRepository.save(customer);
     }
 
+    public Long remove(Customer customer){
+        if(!exists(customer)) return null;
+        return customerRepository.remove(customer);
+    }
+
+    public Long update(Customer customer){
+        if(!exists(customer)) return null;
+        return customerRepository.update(customer);
+    }
+
+    public boolean exists(Customer customer){
+        if(customer == null) return false;
+        Customer customer1 = customerRepository.find(customer.getId());
+        if (customer1 == null) return false;
+        return customer1.getId() == customer.getId();
+    }
 }
