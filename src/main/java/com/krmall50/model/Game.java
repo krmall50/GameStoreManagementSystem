@@ -17,7 +17,7 @@ public class Game {
     public Game() {}
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    private long id;
+    private Long id;
 
     @Column
     @NotNull

@@ -20,24 +20,24 @@ public class GameRepository {
     }
 
     @Transactional
-    public Game find(long id) {
+    public Game find(Long id) {
         return sessionFactory.getCurrentSession().find(Game.class, id);
     }
 
     @Transactional
-    public long save(Game entity) {
+    public Long save(Game entity) {
         sessionFactory.getCurrentSession().persist(entity);
         return entity.getId();
     }
 
     @Transactional
-    public long remove(Game entity) {
+    public Long remove(Game entity) {
         sessionFactory.getCurrentSession().remove(entity);
         return entity.getId();
     }
 
     @Transactional
-    public long update(Game entity) {
+    public Long update(Game entity) {
         sessionFactory.getCurrentSession().merge(entity);
         return entity.getId();
     }

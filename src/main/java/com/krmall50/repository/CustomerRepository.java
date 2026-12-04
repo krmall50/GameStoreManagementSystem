@@ -19,17 +19,17 @@ public class CustomerRepository{
         return sessionFactory.getCurrentSession().find(Customer.class, id);
     }
 
-    public long save(Customer entity) {
+    public Long save(Customer entity) {
         sessionFactory.getCurrentSession().persist(entity);
         return entity.getId();
     }
 
-    public long remove(Customer entity) {
+    public Long remove(Customer entity) {
         sessionFactory.getCurrentSession().remove(entity);
         return entity.getId();
     }
 
-    public long update(Customer entity) {
+    public Long update(Customer entity) {
         sessionFactory.getCurrentSession().merge(entity);
         return entity.getId();
     }

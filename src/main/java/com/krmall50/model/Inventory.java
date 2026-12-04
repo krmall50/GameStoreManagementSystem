@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 public class Inventory {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    private long id;
+    private Long id;
 
     @NotNull
     @OneToOne(cascade = CascadeType.REMOVE)

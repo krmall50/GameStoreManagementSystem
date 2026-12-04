@@ -20,17 +20,17 @@ public class CategoryRepository{
         return sessionFactory.getCurrentSession().find(Category.class, id);
     }
 
-    public long save(Category entity) {
+    public Long save(Category entity) {
         sessionFactory.getCurrentSession().persist(entity);
         return entity.getId();
     }
 
-    public long remove(Category entity) {
+    public Long remove(Category entity) {
         sessionFactory.getCurrentSession().remove(entity);
         return entity.getId();
     }
 
-    public long update(Category entity) {
+    public Long update(Category entity) {
         sessionFactory.getCurrentSession().merge(entity);
         return entity.getId();
     }
