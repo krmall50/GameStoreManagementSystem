@@ -26,18 +26,21 @@ public class Main
         Customer customer = context.getBean(Customer.class);
         Order order = context.getBean(Order.class);
         Inventory inventory = context.getBean(Inventory.class);
+        OrderItem orderItem = context.getBean(OrderItem.class);
 
         GameService gameService = context.getBean(GameService.class);
         CustomerService customerService = context.getBean(CustomerService.class);
         CategoryService categoryService = context.getBean(CategoryService.class);
         OrderService orderService = context.getBean(OrderService.class);
         InventoryService inventoryService = context.getBean(InventoryService.class);
+        OrderItemService orderItemService = context.getBean(OrderItemService.class);
 
-        inventory.setGame(gameService.find(1552L));
-        inventory.setQuantity(20);
+        orderItem.setOrder(orderService.find(52L));
+        orderItem.setGame(gameService.find(1552L));
+        orderItem.setQuantity(2);
+        orderItem.setPrice(orderItem.getGame().getPrice().multiply(new BigDecimal(orderItem.getQuantity())));
 
-        inventoryService.save(inventory);
-
+        orderItemService.save(orderItem);
 
     }
 }

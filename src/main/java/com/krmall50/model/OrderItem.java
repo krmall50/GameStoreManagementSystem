@@ -26,7 +26,7 @@ public class OrderItem {
 
     @NotNull
     @Column
-    private int quantity;
+    private Integer quantity;
 
     @NotNull
     @Column
@@ -59,11 +59,11 @@ public class OrderItem {
         this.game = game;
     }
 
-    public int getQuantity() {
+    public Integer getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(int quantity) {
+    public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
 
