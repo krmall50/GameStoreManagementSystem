@@ -11,6 +11,7 @@ import com.krmall50.repository.OrderRepository;
 import com.krmall50.service.CategoryService;
 import com.krmall50.service.CustomerService;
 import com.krmall50.service.GameService;
+import com.krmall50.service.OrderService;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.context.ApplicationContext;
@@ -26,16 +27,17 @@ public class Main
         ApplicationContext context = new AnnotationConfigApplicationContext(ApplicationContextConfig.class);
         Game game = context.getBean(Game.class);
         Customer customer = context.getBean(Customer.class);
-        customer.setName("John Doe");
-        customer.setEmail("joe@mail.ru");
-
-        Category category = context.getBean(Category.class);
-        category.setName("Cat2");
+        Order order = context.getBean(Order.class);
 
         CustomerService customerService = context.getBean(CustomerService.class);
         CategoryService categoryService = context.getBean(CategoryService.class);
+        OrderService orderService = context.getBean(OrderService.class);
 
-        categoryService.save(category);
+        order.setCustomer(customerService.find(152));
+        order.setTotalPrice(new BigDecimal(9900));
+
+        orderService.save(order);
+
 
 
     }

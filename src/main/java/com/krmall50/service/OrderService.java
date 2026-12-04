@@ -1,0 +1,41 @@
+package com.krmall50.service;
+
+import com.krmall50.model.Game;
+import com.krmall50.model.Order;
+import com.krmall50.repository.GameRepository;
+import com.krmall50.repository.OrderRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Transactional
+@Service
+public class OrderService {
+    private final OrderRepository orderRepository;
+    public OrderService(@Autowired OrderRepository orderRepository){
+        this.orderRepository = orderRepository;
+    }
+    public Long save(Order order){
+        if(order == null) return null;
+        if(order.getCustomer() == null) return null;
+        if(order.getTotalPrice() == null) return null;
+        return orderRepository.save(order);
+    }
+    public Order find(Long id){
+        return orderRepository.find(id);
+    }
+    public Long remove(Order order){
+        if(!exists(order)) return null;
+        return orderRepository.remove(order);
+    }
+    public Long update(Order order){
+        if(!exists(order)) return null;
+        return orderRepository.update(order);
+    }
+    private boolean exists(Order order){
+        if(order == null) return false;
+        Order order1 = orderRepository.find(order.getId());
+        if (order1 == null) return false;
+        return order1.getId() == order.getId();
+    }
+}
