@@ -17,4 +17,11 @@ public class CustomerService {
     public Customer find(long id){
         return customerRepository.find(id);
     }
+    public Long save(Customer customer){
+        if(customer == null) return null;
+        if(customer.getName() == null) return null;
+        if(customer.getEmail() == null) return null;
+        return customerRepository.save(customer);
+    }
+
 }
