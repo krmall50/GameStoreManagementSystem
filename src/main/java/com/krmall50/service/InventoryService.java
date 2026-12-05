@@ -31,6 +31,9 @@ public class InventoryService {
         if(!exists(inventory)) return null;
         return inventoryRepository.remove(inventory);
     }
+    public Inventory findByGame(Game game){
+        return inventoryRepository.findByGame(game);
+    }
     public Long update(Inventory inventory){
         if(!exists(inventory)) return null;
         return inventoryRepository.update(inventory);

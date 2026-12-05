@@ -31,7 +31,7 @@ public class GameService {
         if(!exists(game)) return null;
         return gameRepository.update(game);
     }
-    private boolean exists(Game game){
+    protected boolean exists(Game game){
         if(game == null) return false;
         Game game1 = gameRepository.find(game.getId());
         if (game1 == null) return false;

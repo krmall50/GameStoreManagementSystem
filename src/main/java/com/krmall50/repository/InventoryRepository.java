@@ -1,5 +1,6 @@
 package com.krmall50.repository;
 
+import com.krmall50.model.Game;
 import com.krmall50.model.Inventory;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
@@ -38,5 +39,9 @@ public class InventoryRepository{
 
     public List<Inventory> findAll() {
         return sessionFactory.getCurrentSession().createQuery("FROM Inventory", Inventory.class).list();
+    }
+    public Inventory findByGame(Game game){
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM Inventory where game = game", Inventory.class).getSingleResult();
     }
 }

@@ -1,5 +1,6 @@
 package com.krmall50.service;
 
+import com.krmall50.model.Game;
 import com.krmall50.model.Inventory;
 import com.krmall50.model.Order;
 import com.krmall50.model.OrderItem;
@@ -7,13 +8,19 @@ import com.krmall50.repository.OrderItemRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+
 @Service
 @Transactional
 public class OrderItemService {
     private final OrderItemRepository orderItemRepository;
+    private final GameService gameService;
+    private final InventoryService inventoryService;
 
-    public OrderItemService(OrderItemRepository orderItemRepository) {
+    public OrderItemService(OrderItemRepository orderItemRepository, GameService gameService, InventoryService inventoryService) {
         this.orderItemRepository = orderItemRepository;
+        this.gameService = gameService;
+        this.inventoryService = inventoryService;
     }
 
     public Long save(OrderItem orderItem){
@@ -21,6 +28,19 @@ public class OrderItemService {
         if (orderItem.getGame() == null) return null;
         if (orderItem.getQuantity() == null) return null;
         if (orderItem.getOrder() == null) return null;
+
+        Game game = orderItem.getGame();
+
+        if(!gameService.exists(game)) return null;
+        Inventory inventory = inventoryService.findByGame(game);
+
+        int quantity = inventory.getQuantity()-orderItem.getQuantity();
+        if (quantity < 0) return null;
+
+        inventory.setQuantity(quantity);
+        orderItem.setPrice(new BigDecimal(quantity).multiply(game.getPrice()));
+
+        inventoryService.update(inventory);
         return orderItemRepository.save(orderItem);
     }
     public OrderItem find(Long id){
