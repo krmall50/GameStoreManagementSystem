@@ -8,13 +8,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+
 @Transactional
 @Service
 public class OrderService {
     private final OrderRepository orderRepository;
-    public OrderService(@Autowired OrderRepository orderRepository){
+    private final OrderItemService orderItemService;
+
+    public OrderService(OrderRepository orderRepository, OrderItemService orderItemService) {
         this.orderRepository = orderRepository;
+        this.orderItemService = orderItemService;
     }
+
     public Long save(Order order){
         if(order == null) return null;
         if(order.getCustomer() == null) return null;

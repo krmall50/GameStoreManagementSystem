@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 @Transactional
@@ -45,6 +46,9 @@ public class OrderItemService {
     }
     public OrderItem find(Long id){
         return orderItemRepository.find(id);
+    }
+    public List<OrderItem> findByOrder(Order order){
+        return orderItemRepository.findByOrder(order);
     }
     public Long remove(OrderItem orderItem){
         if(!exists(orderItem)) return null;

@@ -1,5 +1,6 @@
 package com.krmall50.repository;
 
+import com.krmall50.model.Order;
 import com.krmall50.model.OrderItem;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +21,10 @@ public class OrderItemRepository {
     public OrderItem find(long id) {
         return sessionFactory.getCurrentSession().find(OrderItem.class, id);
     }
-
+     public List<OrderItem> findByOrder(Order order){
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM OrderItem where Order = order", OrderItem.class).list();
+     }
     public Long save(OrderItem entity) {
         sessionFactory.getCurrentSession().persist(entity);
         return entity.getId();
