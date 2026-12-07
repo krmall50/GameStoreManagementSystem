@@ -51,7 +51,7 @@ public class OrderService {
 
         return orderRepository.update(order);
     }
-    private boolean exists(Order order){
+    protected boolean exists(Order order){
         if(order == null) return false;
         Order order1 = orderRepository.find(order.getId());
         if (order1 == null) return false;

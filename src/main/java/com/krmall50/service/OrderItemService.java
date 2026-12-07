@@ -5,6 +5,7 @@ import com.krmall50.model.Inventory;
 import com.krmall50.model.Order;
 import com.krmall50.model.OrderItem;
 import com.krmall50.repository.OrderItemRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,21 +25,20 @@ public class OrderItemService {
         this.inventoryService = inventoryService;
     }
 
-    public Long save(OrderItem orderItem){
+    public Long save(OrderItem orderItem, Game game, int quantity){
         if (orderItem == null) return null;
-        if (orderItem.getGame() == null) return null;
-        if (orderItem.getQuantity() == null) return null;
         if (orderItem.getOrder() == null) return null;
 
-        Game game = orderItem.getGame();
-
         if(!gameService.exists(game)) return null;
+        orderItem.setGame(game);
+        orderItem.setQuantity(quantity);
+
         Inventory inventory = inventoryService.findByGame(game);
 
-        int quantity = inventory.getQuantity()-orderItem.getQuantity();
-        if (quantity < 0) return null;
+        int inventoryQuantity = inventory.getQuantity()-quantity;
+        if (inventoryQuantity < 0) return null;
 
-        inventory.setQuantity(quantity);
+        inventory.setQuantity(inventoryQuantity);
         orderItem.setPrice(new BigDecimal(quantity).multiply(game.getPrice()));
 
         inventoryService.update(inventory);

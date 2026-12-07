@@ -23,7 +23,7 @@ public class OrderItemRepository {
     }
      public List<OrderItem> findByOrder(Order order){
         return sessionFactory.getCurrentSession()
-                .createQuery("FROM OrderItem where order = order", OrderItem.class).list();
+                .createQuery("FROM OrderItem i where i.order = :order", OrderItem.class).setParameter("order", order).list();
      }
     public Long save(OrderItem entity) {
         sessionFactory.getCurrentSession().persist(entity);
