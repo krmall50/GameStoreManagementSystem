@@ -2,6 +2,7 @@ package com.krmall50.service;
 
 import com.krmall50.model.Game;
 import com.krmall50.model.Order;
+import com.krmall50.model.OrderItem;
 import com.krmall50.repository.GameRepository;
 import com.krmall50.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Transactional
 @Service
@@ -24,7 +26,7 @@ public class OrderService {
     public Long save(Order order){
         if(order == null) return null;
         if(order.getCustomer() == null) return null;
-        if(order.getTotalPrice() == null) return null;
+        if(order.getTotalPrice() == null) order.setTotalPrice(BigDecimal.ZERO);
         return orderRepository.save(order);
     }
     public Order find(Long id){
@@ -36,6 +38,12 @@ public class OrderService {
     }
     public Long update(Order order){
         if(!exists(order)) return null;
+        BigDecimal total = BigDecimal.ZERO;
+        List<OrderItem> orderItems = orderItemService.findByOrder(order);
+
+        for(OrderItem orderItem: orderItems) total = total.add(orderItem.getPrice());
+        order.setTotalPrice(total);
+
         return orderRepository.update(order);
     }
     private boolean exists(Order order){

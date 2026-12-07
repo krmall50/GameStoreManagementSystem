@@ -35,11 +35,7 @@ public class Main
         InventoryService inventoryService = context.getBean(InventoryService.class);
         OrderItemService orderItemService = context.getBean(OrderItemService.class);
 
-        orderItem.setQuantity(2);
-        orderItem.setOrder(orderService.find(52L));
-        orderItem.setGame(gameService.find(1552L));
-
-        orderItemService.save(orderItem);
+        orderService.update(orderService.find(52L));
 
     }
 }
