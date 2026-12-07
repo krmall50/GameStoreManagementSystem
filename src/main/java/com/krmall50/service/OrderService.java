@@ -1,5 +1,6 @@
 package com.krmall50.service;
 
+import com.krmall50.model.Customer;
 import com.krmall50.model.Game;
 import com.krmall50.model.Order;
 import com.krmall50.model.OrderItem;
@@ -17,16 +18,20 @@ import java.util.List;
 public class OrderService {
     private final OrderRepository orderRepository;
     private final OrderItemService orderItemService;
+    private final CustomerService customerService;
 
-    public OrderService(OrderRepository orderRepository, OrderItemService orderItemService) {
+    public OrderService(OrderRepository orderRepository, OrderItemService orderItemService, CustomerService customerService) {
         this.orderRepository = orderRepository;
         this.orderItemService = orderItemService;
+        this.customerService = customerService;
     }
 
-    public Long save(Order order){
+    public Long save(Order order, Customer customer){
         if(order == null) return null;
-        if(order.getCustomer() == null) return null;
         if(order.getTotalPrice() == null) order.setTotalPrice(BigDecimal.ZERO);
+        if(!customerService.exists(customer)) return null;
+
+        order.setCustomer(customer);
         return orderRepository.save(order);
     }
     public Order find(Long id){

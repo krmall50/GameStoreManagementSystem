@@ -35,7 +35,7 @@ public class CustomerService {
         return customerRepository.update(customer);
     }
 
-    public boolean exists(Customer customer){
+    protected boolean exists(Customer customer){
         if(customer == null) return false;
         Customer customer1 = customerRepository.find(customer.getId());
         if (customer1 == null) return false;
