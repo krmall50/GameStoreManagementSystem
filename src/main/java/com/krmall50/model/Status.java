@@ -1,6 +1,10 @@
 package com.krmall50.model;
 
 public enum Status {
-    STATUS1,
-    STATUS2
+    PENDING,
+    CONFIRMED,
+    PROCESSING,
+    SHIPPED,
+    DELIVERED,
+    CANCELLED
 }

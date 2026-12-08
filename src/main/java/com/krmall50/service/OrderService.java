@@ -1,9 +1,6 @@
 package com.krmall50.service;
 
-import com.krmall50.model.Customer;
-import com.krmall50.model.Game;
-import com.krmall50.model.Order;
-import com.krmall50.model.OrderItem;
+import com.krmall50.model.*;
 import com.krmall50.repository.GameRepository;
 import com.krmall50.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +28,7 @@ public class OrderService {
         if(order.getTotalPrice() == null) order.setTotalPrice(BigDecimal.ZERO);
         if(!customerService.exists(customer)) return null;
 
+        order.setStatus(Status.CONFIRMED);
         order.setCustomer(customer);
         return orderRepository.save(order);
     }
