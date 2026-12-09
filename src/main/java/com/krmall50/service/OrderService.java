@@ -70,12 +70,17 @@ public class    OrderService {
     }
     public Long update(Order order){
         if(!exists(order)) return null;
+
+        Status status = order.getStatus();
+        order.setStatus(Status.PROCESSING);
+
         BigDecimal total = BigDecimal.ZERO;
         List<OrderItem> orderItems = orderItemService.findByOrder(order);
 
         for(OrderItem orderItem: orderItems) total = total.add(orderItem.getPrice());
         order.setTotalPrice(total);
 
+        order.setStatus(status);
         return orderRepository.update(order);
     }
     public Long deleteOrder(Order order){
