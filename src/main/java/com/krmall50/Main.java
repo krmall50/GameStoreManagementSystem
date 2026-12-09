@@ -36,6 +36,6 @@ public class Main
         OrderItemService orderItemService = context.getBean(OrderItemService.class);
 
         order = orderService.find(152L);
-        orderService.shipOrder(order);
+        orderService.cancelOrder(order);
     }
 }

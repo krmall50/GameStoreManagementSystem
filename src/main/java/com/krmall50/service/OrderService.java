@@ -46,6 +46,20 @@ public class OrderService {
         order.setStatus(Status.SHIPPED);
         return orderRepository.update(order);
     }
+    public Long deliverOrder(Order order){
+        if(order == null) return null;
+        if(!exists(order)) return null;
+        if(order.getStatus() != Status.SHIPPED) return null;
+        order.setStatus(Status.DELIVERED);
+        return orderRepository.update(order);
+    }
+    public Long cancelOrder(Order order){
+        if(order == null) return null;
+        if(!exists(order)) return null;
+        if(order.getStatus() == Status.CANCELLED) return null;
+        order.setStatus(Status.CANCELLED);
+        return orderRepository.update(order);
+    }
     public Order find(Long id){
         return orderRepository.find(id);
     }
