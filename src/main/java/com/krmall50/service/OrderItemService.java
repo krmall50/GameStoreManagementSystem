@@ -1,9 +1,6 @@
 package com.krmall50.service;
 
-import com.krmall50.model.Game;
-import com.krmall50.model.Inventory;
-import com.krmall50.model.Order;
-import com.krmall50.model.OrderItem;
+import com.krmall50.model.*;
 import com.krmall50.repository.OrderItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -57,6 +54,9 @@ public class OrderItemService {
     public Long update(OrderItem orderItem){
         if(!exists(orderItem)) return null;
         return orderItemRepository.update(orderItem);
+    }
+    public List<OrderItem> findAll(){
+        return orderItemRepository.findAll();
     }
     private boolean exists(OrderItem orderItem){
         if(orderItem == null) return false;

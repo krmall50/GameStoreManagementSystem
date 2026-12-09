@@ -1,10 +1,13 @@
 package com.krmall50.service;
 
+import com.krmall50.model.Category;
 import com.krmall50.model.Game;
 import com.krmall50.repository.GameRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -30,6 +33,9 @@ public class GameService {
     public Long update(Game game){
         if(!exists(game)) return null;
         return gameRepository.update(game);
+    }
+    public List<Game> findAll(){
+        return gameRepository.findAll();
     }
     protected boolean exists(Game game){
         if(game == null) return false;

@@ -1,5 +1,6 @@
 package com.krmall50.service;
 
+import com.krmall50.model.Category;
 import com.krmall50.model.Game;
 import com.krmall50.model.Inventory;
 import com.krmall50.repository.GameRepository;
@@ -7,6 +8,8 @@ import com.krmall50.repository.InventoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -37,6 +40,9 @@ public class InventoryService {
     public Long update(Inventory inventory){
         if(!exists(inventory)) return null;
         return inventoryRepository.update(inventory);
+    }
+    public List<Inventory> findAll(){
+        return inventoryRepository.findAll();
     }
     private boolean exists(Inventory inventory){
         if(inventory == null) return false;

@@ -81,6 +81,9 @@ public class    OrderService {
     public Long deleteOrder(Order order){
         return orderRepository.remove(order);
     }
+    public List<Order> findAll(){
+        return orderRepository.findAll();
+    }
     protected boolean exists(Order order){
         if(order == null) return false;
         Order order1 = orderRepository.find(order.getId());

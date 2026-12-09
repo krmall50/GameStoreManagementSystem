@@ -7,6 +7,8 @@ import com.krmall50.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class CategoryService {
@@ -33,6 +35,9 @@ public class CategoryService {
     public Long update(Category category){
         if(!exists(category)) return null;
         return categoryRepository.update(category);
+    }
+    public List<Category> findAll(){
+        return categoryRepository.findAll();
     }
 
     public boolean exists(Category category){

@@ -1,10 +1,13 @@
 package com.krmall50.service;
 
+import com.krmall50.model.Category;
 import com.krmall50.model.Customer;
 import com.krmall50.model.Game;
 import com.krmall50.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -33,6 +36,9 @@ public class CustomerService {
     public Long update(Customer customer){
         if(!exists(customer)) return null;
         return customerRepository.update(customer);
+    }
+    public List<Customer> findAll(){
+        return customerRepository.findAll();
     }
 
     protected boolean exists(Customer customer){
