@@ -28,9 +28,16 @@ public class OrderService {
         if(order.getTotalPrice() == null) order.setTotalPrice(BigDecimal.ZERO);
         if(!customerService.exists(customer)) return null;
 
-        order.setStatus(Status.CONFIRMED);
+        order.setStatus(Status.PENDING);
         order.setCustomer(customer);
         return orderRepository.save(order);
+    }
+    public Long confirmOrder(Order order){
+        if(order == null) return null;
+        if(!exists(order)) return null;
+        if(order.getStatus() != Status.PENDING) return null;
+        order.setStatus(Status.CONFIRMED);
+        return orderRepository.update(order);
     }
     public Order find(Long id){
         return orderRepository.find(id);
