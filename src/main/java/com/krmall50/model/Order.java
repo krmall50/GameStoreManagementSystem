@@ -29,6 +29,7 @@ public class Order {
     @Column
     private BigDecimal totalPrice;
 
+    @Enumerated(EnumType.STRING)
     @Column
     private Status status;
 
