@@ -1,23 +1,23 @@
 package com.krmall50.service;
 
 import com.krmall50.model.*;
-import com.krmall50.repository.GameRepository;
 import com.krmall50.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Transactional
 @Service
-public class OrderService {
+public class    OrderService {
     private final OrderRepository orderRepository;
     private final OrderItemService orderItemService;
     private final CustomerService customerService;
 
-    public OrderService(OrderRepository orderRepository, OrderItemService orderItemService, CustomerService customerService) {
+    public OrderService(@Autowired OrderRepository orderRepository, OrderItemService orderItemService, CustomerService customerService) {
         this.orderRepository = orderRepository;
         this.orderItemService = orderItemService;
         this.customerService = customerService;
@@ -30,6 +30,7 @@ public class OrderService {
 
         order.setStatus(Status.PENDING);
         order.setCustomer(customer);
+        order.setCreatedAt(LocalDateTime.now());
         return orderRepository.save(order);
     }
     public Long confirmOrder(Order order){
@@ -76,6 +77,9 @@ public class OrderService {
         order.setTotalPrice(total);
 
         return orderRepository.update(order);
+    }
+    public Long deleteOrder(Order order){
+        return orderRepository.remove(order);
     }
     protected boolean exists(Order order){
         if(order == null) return false;
