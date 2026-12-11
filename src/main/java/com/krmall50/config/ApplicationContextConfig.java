@@ -8,5 +8,6 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @Configuration
 @ComponentScan(basePackages = "com.krmall50")
 @EnableTransactionManagement
+@EnableAspectJAutoProxy
 public class ApplicationContextConfig {
 }

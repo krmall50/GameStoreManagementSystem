@@ -35,6 +35,6 @@ public class Main
         InventoryService inventoryService = context.getBean(InventoryService.class);
         OrderItemService orderItemService = context.getBean(OrderItemService.class);
 
-        orderService.remove(orderService.find(152L));
+        orderService.find(202L);
     }
 }
