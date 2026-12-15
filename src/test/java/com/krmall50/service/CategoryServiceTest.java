@@ -53,4 +53,16 @@ public class CategoryServiceTest {
 
         assertEquals(1L, savedId);
     }
+    @Test
+    void removeTest(){
+        Category category = new Category();
+        category.setName("test");
+        category.setId(1L);
+
+        when(categoryRepository.remove(category)).thenReturn(1L);
+        when(categoryRepository.find(1L)).thenReturn(category);
+        Long removedId = categoryService.remove(category);
+
+        assertEquals(1L, removedId);
+    }
 }
