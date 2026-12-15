@@ -19,6 +19,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
@@ -77,5 +80,13 @@ public class CategoryServiceTest {
         Long updatedId = categoryService.update(category);
 
         assertEquals(1L, updatedId);
+    }
+
+    @Test
+    void findAllTest(){
+        when(categoryRepository.findAll()).thenReturn(new ArrayList<Category>());
+        List<Category> categories = categoryService.findAll();
+
+        assertEquals(new ArrayList<Category>(), categories);
     }
 }
