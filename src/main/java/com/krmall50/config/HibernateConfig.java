@@ -35,7 +35,6 @@ public class HibernateConfig {
         return configuration.buildSessionFactory(registry);
     }
     @Bean
-    @Qualifier
     public static SessionFactory buildTestSessionFactory(){
         Configuration configuration = new Configuration().configure();
         Class<?>[] classes = {Game.class, Category.class, Inventory.class, Customer.class, Order.class, OrderItem.class};

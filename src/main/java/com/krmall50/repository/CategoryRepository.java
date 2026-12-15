@@ -38,4 +38,8 @@ public class CategoryRepository{
     public List<Category> findAll() {
         return sessionFactory.getCurrentSession().createQuery("FROM Category", Category.class).list();
     }
+
+    public void clearTable(){
+        sessionFactory.getCurrentSession().createQuery("DELETE FROM Category", null);
+    }
 }
