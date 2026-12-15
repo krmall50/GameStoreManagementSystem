@@ -65,4 +65,17 @@ public class CategoryServiceTest {
 
         assertEquals(1L, removedId);
     }
+
+    @Test
+    void updateTest(){
+        Category category = new Category();
+        category.setName("test");
+        category.setId(1L);
+
+        when(categoryRepository.update(category)).thenReturn(1L);
+        when(categoryRepository.find(1L)).thenReturn(category);
+        Long updatedId = categoryService.update(category);
+
+        assertEquals(1L, updatedId);
+    }
 }
