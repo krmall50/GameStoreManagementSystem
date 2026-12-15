@@ -43,4 +43,14 @@ public class CategoryServiceTest {
         assertNotNull(result);
         assertEquals(1L, result.getId());
     }
+    @Test
+    void saveTest(){
+        Category category = new Category();
+        category.setName("test");
+
+        when(categoryRepository.save(category)).thenReturn(1L);
+        Long savedId = categoryService.save(category);
+
+        assertEquals(1L, savedId);
+    }
 }
