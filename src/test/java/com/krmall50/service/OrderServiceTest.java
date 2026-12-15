@@ -102,4 +102,43 @@ class OrderServiceTest {
 
         assertEquals(1L, id);
     }
+    @Test
+    void shipOrderTest(){
+        Order order = new Order();
+        order.setId(1L);
+        order.setStatus(Status.CONFIRMED);
+
+        when(orderRepository.find(1L)).thenReturn(order);
+        when(orderRepository.update(order)).thenReturn(1L);
+
+        Long id = orderService.shipOrder(order);
+
+        assertEquals(1L, id);
+    }
+    @Test
+    void deliverOrderTest(){
+        Order order = new Order();
+        order.setId(1L);
+        order.setStatus(Status.SHIPPED);
+
+        when(orderRepository.find(1L)).thenReturn(order);
+        when(orderRepository.update(order)).thenReturn(1L);
+
+        Long id = orderService.deliverOrder(order);
+
+        assertEquals(1L, id);
+    }
+    @Test
+    void cancelOrderTest(){
+        Order order = new Order();
+        order.setId(1L);
+        order.setStatus(Status.CONFIRMED);
+
+        when(orderRepository.find(1L)).thenReturn(order);
+        when(orderRepository.update(order)).thenReturn(1L);
+
+        Long id = orderService.cancelOrder(order);
+
+        assertEquals(1L, id);
+    }
 }
