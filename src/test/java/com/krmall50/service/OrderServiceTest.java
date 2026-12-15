@@ -3,6 +3,7 @@ package com.krmall50.service;
 import com.krmall50.model.Category;
 import com.krmall50.model.Customer;
 import com.krmall50.model.Order;
+import com.krmall50.model.Status;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.OrderRepository;
 import org.junit.jupiter.api.Test;
@@ -87,5 +88,18 @@ class OrderServiceTest {
         List<Order> categories = orderService.findAll();
 
         assertEquals(new ArrayList<Order>(), categories);
+    }
+    @Test
+    void confirmOrderTest(){
+        Order order = new Order();
+        order.setId(1L);
+        order.setStatus(Status.PENDING);
+
+        when(orderRepository.find(1L)).thenReturn(order);
+        when(orderRepository.update(order)).thenReturn(1L);
+
+        Long id = orderService.confirmOrder(order);
+
+        assertEquals(1L, id);
     }
 }
