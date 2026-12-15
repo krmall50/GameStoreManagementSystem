@@ -12,7 +12,7 @@ import java.util.List;
 
 @Transactional
 @Service
-public class    OrderService {
+public class OrderService {
     private final OrderRepository orderRepository;
     private final OrderItemService orderItemService;
     private final CustomerService customerService;
