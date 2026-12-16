@@ -1,0 +1,50 @@
+package com.krmall50.repository;
+
+import com.krmall50.config.ApplicationContextConfig;
+import com.krmall50.config.HibernateConfig;
+import com.krmall50.config.TestApplicationContextConfig;
+import com.krmall50.model.Category;
+import com.krmall50.model.Game;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.ApplicationContext;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+//@ExtendWith(MockitoExtension.class)
+@SpringJUnitConfig(TestApplicationContextConfig.class)
+@Transactional
+class GameRepositoryTest {
+
+    @Autowired
+    private GameRepository gameRepository;
+    @Autowired
+    private CategoryRepository categoryRepository;
+
+    @Autowired
+    private ApplicationContext context;
+
+    @Test
+    void saveTest(){
+        Category category = context.getBean(Category.class);
+        category.setName("test");
+        Long catId = categoryRepository.save(category);
+        category.setId(catId);
+
+        Game game = context.getBean(Game.class);
+        game.setTitle("test");
+        game.setPrice(BigDecimal.TEN);
+        game.setCategory(category);
+
+        Long gameId = gameRepository.save(game);
+        assertNotNull(gameId);
+    }
+}
