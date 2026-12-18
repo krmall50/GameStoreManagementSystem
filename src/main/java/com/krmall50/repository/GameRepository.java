@@ -46,4 +46,8 @@ public class GameRepository {
     public List<Game> findAll(){
         return sessionFactory.getCurrentSession().createQuery("from Game", Game.class).list();
     }
+    public void clearTable(){
+        sessionFactory.getCurrentSession().createQuery("DELETE FROM Game", null);
+    }
+
 }

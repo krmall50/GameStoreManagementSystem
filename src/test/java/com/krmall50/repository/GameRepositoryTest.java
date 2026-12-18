@@ -5,6 +5,7 @@ import com.krmall50.config.HibernateConfig;
 import com.krmall50.config.TestApplicationContextConfig;
 import com.krmall50.model.Category;
 import com.krmall50.model.Game;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,7 +29,6 @@ class GameRepositoryTest {
     private GameRepository gameRepository;
     @Autowired
     private CategoryRepository categoryRepository;
-
     @Autowired
     private ApplicationContext context;
 
@@ -46,5 +46,22 @@ class GameRepositoryTest {
 
         Long gameId = gameRepository.save(game);
         assertNotNull(gameId);
+    }
+    @Test
+    void findTest(){
+        Category category = new Category();
+        category.setName("test1");
+        Long catId = categoryRepository.save(category);
+        category.setId(catId);
+
+        Game game = new Game();
+        game.setTitle("test1");
+        game.setPrice(BigDecimal.TEN);
+        game.setCategory(category);
+
+        Long gameId = gameRepository.save(game);
+        Game foundGame = gameRepository.find(gameId);
+
+        assertEquals(gameId, foundGame.getId());
     }
 }
