@@ -80,4 +80,22 @@ class GameRepositoryTest {
 
         assertEquals(savedId, deletedId);
     }
+    @Test
+    void updateTest(){
+        Category category = new Category();
+        category.setName("test1");
+        Long catId = categoryRepository.save(category);
+        category.setId(catId);
+
+        Game game = new Game();
+        game.setTitle("test1");
+        game.setPrice(BigDecimal.TEN);
+        game.setCategory(category);
+        Long savedId = gameRepository.save(game);
+
+        game.setTitle("test2");
+        Long updatedId = gameRepository.update(game);
+
+        assertEquals(savedId, updatedId);
+    }
 }
