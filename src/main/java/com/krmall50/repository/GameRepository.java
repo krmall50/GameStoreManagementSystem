@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Repository
+@Transactional
 public class GameRepository {
     private final SessionFactory sessionFactory;
 
@@ -19,33 +20,29 @@ public class GameRepository {
         this.sessionFactory = sessionFactory;
     }
 
-    @Transactional
     public Game find(Long id) {
         return sessionFactory.getCurrentSession().find(Game.class, id);
     }
 
-    @Transactional
     public Long save(Game entity) {
         sessionFactory.getCurrentSession().persist(entity);
         return entity.getId();
     }
 
-    @Transactional
     public Long remove(Game entity) {
         sessionFactory.getCurrentSession().remove(entity);
         return entity.getId();
     }
 
-    @Transactional
     public Long update(Game entity) {
         sessionFactory.getCurrentSession().merge(entity);
         return entity.getId();
     }
 
-    @Transactional
     public List<Game> findAll(){
-        return sessionFactory.getCurrentSession().createQuery("from Game", Game.class).list();
+        return sessionFactory.getCurrentSession().createQuery("FROM Game", Game.class).list();
     }
+    @Deprecated
     public void clearTable(){
         sessionFactory.getCurrentSession().createQuery("DELETE FROM Game", null);
     }

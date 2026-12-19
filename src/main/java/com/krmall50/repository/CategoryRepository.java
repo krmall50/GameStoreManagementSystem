@@ -39,6 +39,7 @@ public class CategoryRepository{
         return sessionFactory.getCurrentSession().createQuery("FROM Category", Category.class).list();
     }
 
+    @Deprecated
     public void clearTable(){
         sessionFactory.getCurrentSession().createQuery("DELETE FROM Category", null);
     }

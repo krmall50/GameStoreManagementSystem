@@ -17,6 +17,7 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -98,4 +99,18 @@ class GameRepositoryTest {
 
         assertEquals(savedId, updatedId);
     }
+//    @Test
+//    void findAllTest(){
+//        Category category = new Category();
+//        category.setName("test1");
+//        categoryRepository.save(category);
+//
+//        Game game = new Game();
+//        game.setTitle("test1");
+//        game.setPrice(BigDecimal.TEN);
+//        game.setCategory(category);
+//        gameRepository.save(game);
+//
+//        assertEquals(1, gameRepository.findAll().size());
+//    }
 }
