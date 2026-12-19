@@ -35,12 +35,12 @@ class GameRepositoryTest {
 
     @Test
     void saveTest(){
-        Category category = context.getBean(Category.class);
+        Category category = new Category();
         category.setName("test");
         Long catId = categoryRepository.save(category);
         category.setId(catId);
 
-        Game game = context.getBean(Game.class);
+        Game game = new Game();
         game.setTitle("test");
         game.setPrice(BigDecimal.TEN);
         game.setCategory(category);

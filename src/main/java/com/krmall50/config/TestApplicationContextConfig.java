@@ -1,6 +1,7 @@
 package com.krmall50.config;
 
 import com.krmall50.repository.CategoryRepository;
+import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.GameRepository;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -21,5 +22,10 @@ public class TestApplicationContextConfig {
     @Primary
     public CategoryRepository testCategoryRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
         return new CategoryRepository(sessionFactory);
+    }
+    @Bean
+    @Primary
+    public CustomerRepository testCustomerRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
+        return new CustomerRepository(sessionFactory);
     }
 }
