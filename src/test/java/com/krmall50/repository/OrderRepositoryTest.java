@@ -53,4 +53,38 @@ class OrderRepositoryTest {
 
         assertEquals(savedId, found.getId());
     }
+
+    @Test
+    void removeTest(){
+        Customer customer = new Customer();
+        customer.setName("test");
+        customer.setEmail("test");
+        customerService.save(customer);
+
+        Order order = new Order();
+        order.setTotalPrice(BigDecimal.ONE);
+        order.setCustomer(customer);
+
+        Long savedId = orderRepository.save(order);
+        Long deletedId = orderRepository.remove(order);
+
+        assertEquals(savedId, deletedId);
+    }
+    @Test
+    void updateTest(){
+        Customer customer = new Customer();
+        customer.setName("test");
+        customer.setEmail("test");
+        customerService.save(customer);
+
+        Order order = new Order();
+        order.setTotalPrice(BigDecimal.ONE);
+        order.setCustomer(customer);
+
+        Long savedId = orderRepository.save(order);
+        order.setTotalPrice(BigDecimal.TEN);
+        Long updateId = orderRepository.update(order);
+
+        assertEquals(savedId, updateId);
+    }
 }
