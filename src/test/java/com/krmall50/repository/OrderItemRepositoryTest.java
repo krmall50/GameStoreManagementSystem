@@ -48,6 +48,20 @@ class OrderItemRepositoryTest {
         assertEquals(savedId, foundItem.getId());
     }
 
+    @Test
+    void removeTest(){
+        Long savedId = orderItemRepository.save(orderItem);
+        Long removedId = orderItemRepository.remove(orderItem);
+        assertEquals(savedId, removedId);
+    }
+    @Test
+    void updateTest(){
+        Long savedId = orderItemRepository.save(orderItem);
+        orderItem.setPrice(BigDecimal.ONE);
+        Long updatedId = orderItemRepository.update(orderItem);
+        assertEquals(savedId, updatedId);
+    }
+
     OrderItem createOrderItem(){
         Category category = new Category();
         category.setName("test");
