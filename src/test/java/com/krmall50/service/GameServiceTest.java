@@ -1,8 +1,10 @@
 package com.krmall50.service;
 
 import com.krmall50.model.Category;
+import com.krmall50.model.Customer;
 import com.krmall50.model.Game;
 import com.krmall50.repository.GameRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -24,9 +26,23 @@ class GameServiceTest {
     @InjectMocks
     GameService gameService;
 
+    private Game game;
+
+    @BeforeEach
+    void setUp(){
+        game = createGame();
+    }
+
+    Game createGame(){
+        Game game = new Game();
+        game.setTitle("test");
+        game.setPrice(BigDecimal.ONE);
+        game.setCategory(new Category());
+        return game;
+    }
+
     @Test
     void findTest(){
-        Game game = new Game();
         game.setId(1L);
 
         when(gameRepository.find(1L)).thenReturn(game);
@@ -37,11 +53,6 @@ class GameServiceTest {
     }
     @Test
     void saveTest(){
-        Game game = new Game();
-        game.setTitle("test");
-        game.setPrice(BigDecimal.ONE);
-        game.setCategory(new Category());
-
         when(gameRepository.save(game)).thenReturn(1L);
         Long savedId = gameService.save(game);
 
@@ -49,7 +60,6 @@ class GameServiceTest {
     }
     @Test
     void removeTest(){
-        Game game = new Game();
         game.setId(1L);
 
         when(gameRepository.remove(game)).thenReturn(1L);
@@ -61,7 +71,6 @@ class GameServiceTest {
 
     @Test
     void updateTest(){
-        Game game = new Game();
         game.setId(1L);
 
         when(gameRepository.update(game)).thenReturn(1L);

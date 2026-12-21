@@ -32,11 +32,21 @@ public class CategoryServiceTest {
 
     @InjectMocks
     private CategoryService categoryService;
+    private Category category;
+
+    @BeforeEach
+    void setUp(){
+        category = createCategory();
+    }
+
+    Category createCategory(){
+        Category category = new Category();
+        category.setName("test");
+        return category;
+    }
 
     @Test
     void findTest(){
-        Category category = new Category();
-        category.setName("test");
         category.setId(1L);
 
         when(categoryRepository.find(1L)).thenReturn(category);
@@ -48,9 +58,6 @@ public class CategoryServiceTest {
     }
     @Test
     void saveTest(){
-        Category category = new Category();
-        category.setName("test");
-
         when(categoryRepository.save(category)).thenReturn(1L);
         Long savedId = categoryService.save(category);
 
@@ -58,8 +65,6 @@ public class CategoryServiceTest {
     }
     @Test
     void removeTest(){
-        Category category = new Category();
-        category.setName("test");
         category.setId(1L);
 
         when(categoryRepository.remove(category)).thenReturn(1L);
@@ -71,8 +76,6 @@ public class CategoryServiceTest {
 
     @Test
     void updateTest(){
-        Category category = new Category();
-        category.setName("test");
         category.setId(1L);
 
         when(categoryRepository.update(category)).thenReturn(1L);

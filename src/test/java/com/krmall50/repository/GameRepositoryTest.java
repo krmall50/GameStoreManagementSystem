@@ -32,34 +32,20 @@ class GameRepositoryTest {
     private CategoryRepository categoryRepository;
     @Autowired
     private ApplicationContext context;
+    private Game game;
+
+    @BeforeEach
+    void setUp(){
+        game = createGame();
+    }
 
     @Test
     void saveTest(){
-        Category category = new Category();
-        category.setName("test");
-        Long catId = categoryRepository.save(category);
-        category.setId(catId);
-
-        Game game = new Game();
-        game.setTitle("test");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
-
         Long gameId = gameRepository.save(game);
         assertNotNull(gameId);
     }
     @Test
     void findTest(){
-        Category category = new Category();
-        category.setName("test1");
-        Long catId = categoryRepository.save(category);
-        category.setId(catId);
-
-        Game game = new Game();
-        game.setTitle("test1");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
-
         Long gameId = gameRepository.save(game);
         Game foundGame = gameRepository.find(gameId);
 
@@ -67,15 +53,6 @@ class GameRepositoryTest {
     }
     @Test
     void removeTest(){
-        Category category = new Category();
-        category.setName("test1");
-        Long catId = categoryRepository.save(category);
-        category.setId(catId);
-
-        Game game = new Game();
-        game.setTitle("test1");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
         Long savedId = gameRepository.save(game);
         Long deletedId = gameRepository.remove(game);
 
@@ -83,21 +60,24 @@ class GameRepositoryTest {
     }
     @Test
     void updateTest(){
-        Category category = new Category();
-        category.setName("test1");
-        Long catId = categoryRepository.save(category);
-        category.setId(catId);
-
-        Game game = new Game();
-        game.setTitle("test1");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
         Long savedId = gameRepository.save(game);
 
         game.setTitle("test2");
         Long updatedId = gameRepository.update(game);
 
         assertEquals(savedId, updatedId);
+    }
+
+    Game createGame(){
+        Category category = new Category();
+        category.setName("test1");
+        categoryRepository.save(category);
+
+        Game game = new Game();
+        game.setTitle("test1");
+        game.setPrice(BigDecimal.TEN);
+        game.setCategory(category);
+        return game;
     }
 //    @Test
 //    void findAllTest(){

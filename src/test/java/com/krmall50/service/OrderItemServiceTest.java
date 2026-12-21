@@ -3,6 +3,7 @@ package com.krmall50.service;
 import com.krmall50.model.*;
 import com.krmall50.repository.CategoryRepository;
 import com.krmall50.repository.OrderItemRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -27,9 +28,21 @@ class OrderItemServiceTest {
     @InjectMocks
     private OrderItemService orderItemService;
 
+    private OrderItem orderItem;
+
+    @BeforeEach
+    void setUp(){
+        orderItem = createOrderitem();
+    }
+
+    OrderItem createOrderitem(){
+        OrderItem orderItem = new OrderItem();
+        orderItem.setOrder(new Order());
+        return orderItem;
+    }
+
     @Test
     void findTest(){
-        OrderItem orderItem = new OrderItem();
         orderItem.setId(1L);
 
         when(orderItemRepository.find(1L)).thenReturn(orderItem);
@@ -41,9 +54,7 @@ class OrderItemServiceTest {
 
     @Test
     void saveTest(){
-        OrderItem orderItem = new OrderItem();
         orderItem.setId(1L);
-        orderItem.setOrder(new Order());
 
         Game game = new Game();
         game.setPrice(BigDecimal.TEN);
@@ -60,9 +71,7 @@ class OrderItemServiceTest {
     }
     @Test
     void removeTest(){
-        OrderItem orderItem = new OrderItem();
         orderItem.setId(1L);
-        orderItem.setOrder(new Order());
 
         when(orderItemRepository.remove(orderItem)).thenReturn(1L);
         when(orderItemRepository.find(1L)).thenReturn(orderItem);
@@ -73,9 +82,7 @@ class OrderItemServiceTest {
 
     @Test
     void updateTest(){
-        OrderItem orderItem = new OrderItem();
         orderItem.setId(1L);
-        orderItem.setOrder(new Order());
 
         when(orderItemRepository.update(orderItem)).thenReturn(1L);
         when(orderItemRepository.find(1L)).thenReturn(orderItem);

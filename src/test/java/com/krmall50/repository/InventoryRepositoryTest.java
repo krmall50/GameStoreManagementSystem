@@ -6,6 +6,7 @@ import com.krmall50.model.Game;
 import com.krmall50.model.Inventory;
 import com.krmall50.service.CategoryService;
 import com.krmall50.service.GameService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
@@ -24,65 +25,27 @@ class InventoryRepositoryTest {
     private GameService gameService;
     @Autowired
     private CategoryService categoryService;
+    private Inventory inventory;
 
+    @BeforeEach
+    void setUp(){
+        inventory = createInventory();
+    }
     @Test
     void saveTest(){
-        Category category = new Category();
-        category.setName("test");
-        categoryService.save(category);
-
-        Game game = new Game();
-        game.setTitle("test");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
-        gameService.save(game);
-
-        Inventory inventory = new Inventory();
-        inventory.setGame(game);
-        inventory.setQuantity(1);
-
         Long id = inventoryRepository.save(inventory);
 
         assertNotNull(id);
     }
     @Test
     void findTest(){
-        Category category = new Category();
-        category.setName("test");
-        categoryService.save(category);
-
-        Game game = new Game();
-        game.setTitle("test");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
-        gameService.save(game);
-
-        Inventory inventory = new Inventory();
-        inventory.setGame(game);
-        inventory.setQuantity(1);
-
         Long inventoryId = inventoryRepository.save(inventory);
-
         Inventory foundInventory = inventoryRepository.find(inventoryId);
 
         assertEquals(inventoryId, foundInventory.getId());
     }
     @Test
     void removeTest(){
-        Category category = new Category();
-        category.setName("test");
-        categoryService.save(category);
-
-        Game game = new Game();
-        game.setTitle("test");
-        game.setPrice(BigDecimal.TEN);
-        game.setCategory(category);
-        gameService.save(game);
-
-        Inventory inventory = new Inventory();
-        inventory.setGame(game);
-        inventory.setQuantity(1);
-
         Long inventoryId = inventoryRepository.save(inventory);
         Long deletedId = inventoryRepository.remove(inventory);
 
@@ -90,6 +53,14 @@ class InventoryRepositoryTest {
     }
     @Test
     void updateTest(){
+        Long inventoryId = inventoryRepository.save(inventory);
+        inventory.setQuantity(2);
+        Long updatedId = inventoryRepository.update(inventory);
+
+        assertEquals(inventoryId, updatedId);
+    }
+
+    Inventory createInventory(){
         Category category = new Category();
         category.setName("test");
         categoryService.save(category);
@@ -103,12 +74,7 @@ class InventoryRepositoryTest {
         Inventory inventory = new Inventory();
         inventory.setGame(game);
         inventory.setQuantity(1);
-
-        Long inventoryId = inventoryRepository.save(inventory);
-        inventory.setQuantity(2);
-        Long updatedId = inventoryRepository.update(inventory);
-
-        assertEquals(inventoryId, updatedId);
+        return inventory;
     }
 //    @Test
 //    void findAllTest(){

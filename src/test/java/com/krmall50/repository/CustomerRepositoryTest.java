@@ -3,6 +3,7 @@ package com.krmall50.repository;
 import com.krmall50.config.TestApplicationContextConfig;
 import com.krmall50.model.Category;
 import com.krmall50.model.Customer;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -18,22 +19,22 @@ class CustomerRepositoryTest {
     private CustomerRepository customerRepository;
     @Autowired
     private ApplicationContext context;
+    private Customer customer;
+
+
+    @BeforeEach
+    void setUp(){
+        customer = createCustomer();
+    }
 
     @Test
     void saveTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
         Long id = customerRepository.save(customer);
 
         assertNotNull(id);
     }
     @Test
     void findTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-
         Long id = customerRepository.save(customer);
         Customer customerFound = customerRepository.find(id);
 
@@ -41,10 +42,6 @@ class CustomerRepositoryTest {
     }
     @Test
     void removeTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-
         Long id = customerRepository.save(customer);
         Long deletedId = customerRepository.remove(customer);
 
@@ -52,15 +49,18 @@ class CustomerRepositoryTest {
     }
     @Test
     void updateTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-
         Long id = customerRepository.save(customer);
         customer.setName("test1");
         Long updatedId = customerRepository.update(customer);
 
         assertEquals(id, updatedId);
+    }
+
+    Customer createCustomer(){
+        Customer customer = new Customer();
+        customer.setName("test");
+        customer.setEmail("test");
+        return customer;
     }
 //    @Test
 //    void findAllTest(){

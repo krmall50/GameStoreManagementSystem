@@ -5,6 +5,7 @@ import com.krmall50.model.Customer;
 import com.krmall50.model.Order;
 import com.krmall50.model.Status;
 import com.krmall50.service.CustomerService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
@@ -21,33 +22,21 @@ class OrderRepositoryTest {
     private OrderRepository orderRepository;
     @Autowired
     private CustomerService customerService;
+    private Order order;
+
+    @BeforeEach
+    void setUp(){
+        order = createOrder();
+    }
 
     @Test
     void saveTest() {
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-        customerService.save(customer);
-
-        Order order = new Order();
-        order.setTotalPrice(BigDecimal.ONE);
-        order.setCustomer(customer);
-
         Long id = orderRepository.save(order);
         assertNotNull(id);
     }
 
     @Test
     void findTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-        customerService.save(customer);
-
-        Order order = new Order();
-        order.setTotalPrice(BigDecimal.ONE);
-        order.setCustomer(customer);
-
         Long savedId = orderRepository.save(order);
         Order found = orderRepository.find(savedId);
 
@@ -56,15 +45,6 @@ class OrderRepositoryTest {
 
     @Test
     void removeTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-        customerService.save(customer);
-
-        Order order = new Order();
-        order.setTotalPrice(BigDecimal.ONE);
-        order.setCustomer(customer);
-
         Long savedId = orderRepository.save(order);
         Long deletedId = orderRepository.remove(order);
 
@@ -72,6 +52,14 @@ class OrderRepositoryTest {
     }
     @Test
     void updateTest(){
+        Long savedId = orderRepository.save(order);
+        order.setTotalPrice(BigDecimal.TEN);
+        Long updateId = orderRepository.update(order);
+
+        assertEquals(savedId, updateId);
+    }
+
+    Order createOrder(){
         Customer customer = new Customer();
         customer.setName("test");
         customer.setEmail("test");
@@ -80,11 +68,6 @@ class OrderRepositoryTest {
         Order order = new Order();
         order.setTotalPrice(BigDecimal.ONE);
         order.setCustomer(customer);
-
-        Long savedId = orderRepository.save(order);
-        order.setTotalPrice(BigDecimal.TEN);
-        Long updateId = orderRepository.update(order);
-
-        assertEquals(savedId, updateId);
+        return order;
     }
 }

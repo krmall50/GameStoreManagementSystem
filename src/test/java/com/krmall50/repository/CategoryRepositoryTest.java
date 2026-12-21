@@ -3,6 +3,7 @@ package com.krmall50.repository;
 import com.krmall50.config.TestApplicationContextConfig;
 import com.krmall50.model.Category;
 import com.krmall50.model.Game;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -21,19 +22,21 @@ class CategoryRepositoryTest {
     private CategoryRepository categoryRepository;
     @Autowired
     private ApplicationContext context;
+    private Category category;
+
+    @BeforeEach
+    void setUp(){
+        category = createCategory();
+    }
 
     @Test
     void saveTest(){
-        Category category = context.getBean(Category.class);
-        category.setName("test");
         Long catId = categoryRepository.save(category);
 
         assertNotNull(catId);
     }
     @Test
     void findTest(){
-        Category category = new Category();
-        category.setName("test1");
         Long catId = categoryRepository.save(category);
 
         Category foundCat = categoryRepository.find(catId);
@@ -42,8 +45,6 @@ class CategoryRepositoryTest {
     }
     @Test
     void removeTest(){
-        Category category = new Category();
-        category.setName("test1");
         Long savedId = categoryRepository.save(category);
         Long removedId = categoryRepository.remove(category);
 
@@ -51,13 +52,17 @@ class CategoryRepositoryTest {
     }
     @Test
     void updateTest(){
-        Category category = new Category();
-        category.setName("test1");
         Long savedId = categoryRepository.save(category);
         category.setDescription("test");
         Long updatedId = categoryRepository.update(category);
 
         assertEquals(savedId, updatedId);
+   }
+
+   Category createCategory(){
+       Category category = new Category();
+       category.setName("test1");
+       return category;
    }
 //    @Test
 //    void findAllTest(){

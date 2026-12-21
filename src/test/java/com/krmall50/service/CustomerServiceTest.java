@@ -5,6 +5,7 @@ import com.krmall50.model.Customer;
 import com.krmall50.model.Game;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.GameRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -26,9 +27,22 @@ class CustomerServiceTest {
     @InjectMocks
     CustomerService customerService;
 
+    private Customer customer;
+
+    @BeforeEach
+    void setUp(){
+        customer = createCustomer();
+    }
+
+    protected Customer createCustomer(){
+        Customer customer = new Customer();
+        customer.setName("test");
+        customer.setEmail("test");
+        return customer;
+    }
+
     @Test
     void findTest(){
-        Customer customer = new Customer();
         customer.setId(1L);
 
         when(customerRepository.find(1L)).thenReturn(customer);
@@ -39,10 +53,6 @@ class CustomerServiceTest {
     }
     @Test
     void saveTest(){
-        Customer customer = new Customer();
-        customer.setName("test");
-        customer.setEmail("test");
-
         when(customerRepository.save(customer)).thenReturn(1L);
         Long savedId = customerService.save(customer);
 
@@ -50,7 +60,6 @@ class CustomerServiceTest {
     }
     @Test
     void removeTest(){
-        Customer customer = new Customer();
         customer.setId(1L);
 
         when(customerRepository.remove(customer)).thenReturn(1L);
@@ -62,7 +71,6 @@ class CustomerServiceTest {
 
     @Test
     void updateTest(){
-        Customer customer = new Customer();
         customer.setId(1L);
 
         when(customerRepository.update(customer)).thenReturn(1L);

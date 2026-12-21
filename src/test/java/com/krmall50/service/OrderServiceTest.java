@@ -6,6 +6,7 @@ import com.krmall50.model.Order;
 import com.krmall50.model.Status;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.OrderRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -31,9 +32,19 @@ class OrderServiceTest {
     @InjectMocks
     OrderService orderService;
 
+    private Order order;
+
+    @BeforeEach
+    void setUp(){
+        order = createOrder();
+    }
+
+    Order createOrder(){
+        return new Order();
+    }
+
     @Test
     void findTest(){
-        Order order = new Order();
         order.setId(1L);
 
         when(orderRepository.find(1L)).thenReturn(order);
@@ -45,8 +56,6 @@ class OrderServiceTest {
     }
     @Test
     void saveTest(){
-        Order order = new Order();
-
         Customer customer = new Customer();
         customer.setId(1L);
         customer.setName("test");
@@ -60,7 +69,6 @@ class OrderServiceTest {
     }
     @Test
     void removeTest(){
-        Order order = new Order();
         order.setId(1L);
 
         when(orderRepository.remove(order)).thenReturn(1L);
@@ -72,7 +80,6 @@ class OrderServiceTest {
 
     @Test
     void updateTest(){
-        Order order = new Order();
         order.setId(1L);
 
         when(orderRepository.update(order)).thenReturn(1L);
@@ -91,7 +98,6 @@ class OrderServiceTest {
     }
     @Test
     void confirmOrderTest(){
-        Order order = new Order();
         order.setId(1L);
         order.setStatus(Status.PENDING);
 
@@ -104,7 +110,6 @@ class OrderServiceTest {
     }
     @Test
     void shipOrderTest(){
-        Order order = new Order();
         order.setId(1L);
         order.setStatus(Status.CONFIRMED);
 
@@ -117,7 +122,6 @@ class OrderServiceTest {
     }
     @Test
     void deliverOrderTest(){
-        Order order = new Order();
         order.setId(1L);
         order.setStatus(Status.SHIPPED);
 
@@ -130,7 +134,6 @@ class OrderServiceTest {
     }
     @Test
     void cancelOrderTest(){
-        Order order = new Order();
         order.setId(1L);
         order.setStatus(Status.CONFIRMED);
 

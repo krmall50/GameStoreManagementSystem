@@ -6,7 +6,7 @@ import com.krmall50.service.CategoryService;
 import com.krmall50.service.CustomerService;
 import com.krmall50.service.GameService;
 import com.krmall50.service.OrderService;
-import org.checkerframework.checker.units.qual.A;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
@@ -29,9 +29,26 @@ class OrderItemRepositoryTest {
     private GameService gameService;
     @Autowired
     private CategoryService categoryService;
+    private OrderItem orderItem;
+
+    @BeforeEach
+    void setUp(){
+        orderItem = createOrderItem();
+    }
 
     @Test
     void saveTest() {
+        Long id = orderItemRepository.save(orderItem);
+        assertNotNull(id);
+    }
+    @Test
+    void findTest(){
+        Long savedId = orderItemRepository.save(orderItem);
+        OrderItem foundItem = orderItemRepository.find(savedId);
+        assertEquals(savedId, foundItem.getId());
+    }
+
+    OrderItem createOrderItem(){
         Category category = new Category();
         category.setName("test");
         Long catId = categoryService.save(category);
@@ -61,9 +78,7 @@ class OrderItemRepositoryTest {
         orderItem.setPrice(BigDecimal.TEN);
         orderItem.setQuantity(2);
 
-        Long id = orderItemRepository.save(orderItem);
-
-        assertNotNull(id);
+        return orderItem;
     }
 
 }
