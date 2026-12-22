@@ -24,7 +24,7 @@ public class HibernateConfig {
         for(Class<?> entity: classes){
             configuration.addAnnotatedClass(entity);
         }
-        configuration.setProperty("hibernate.current_session_context_class", SpringSessionContext.class);
+        configuration.setProperty("hibernate.current_session_context_class", SpringSessionContext.class.getName());
         StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
                 .applySettings(configuration.getProperties())
                 .applySetting("hibernate.connection.datasource", DatabaseConfig.getDataSource())
@@ -39,7 +39,7 @@ public class HibernateConfig {
         for(Class<?> entity: classes){
             configuration.addAnnotatedClass(entity);
         }
-        configuration.setProperty("hibernate.current_session_context_class", SpringSessionContext.class);
+        configuration.setProperty("hibernate.current_session_context_class", SpringSessionContext.class.getName());
         StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
                 .applySettings(configuration.getProperties())
                 .applySetting("hibernate.connection.datasource", DatabaseConfig.getTestDataSource())
