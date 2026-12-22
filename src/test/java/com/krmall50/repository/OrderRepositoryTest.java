@@ -59,6 +59,13 @@ class OrderRepositoryTest {
         assertEquals(savedId, updateId);
     }
 
+//    @Test
+//    void findAllTest(){
+//        orderRepository.save(order);
+//
+//        assertEquals(1, orderRepository.findAll().size());
+//    }
+
     Order createOrder(){
         Customer customer = new Customer();
         customer.setName("test");
@@ -70,4 +77,5 @@ class OrderRepositoryTest {
         order.setCustomer(customer);
         return order;
     }
+
 }

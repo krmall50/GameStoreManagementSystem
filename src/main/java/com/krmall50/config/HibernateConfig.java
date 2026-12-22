@@ -20,7 +20,7 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 public class HibernateConfig {
     @Bean
     @Primary
-    public static SessionFactory buildSessionFactory(){
+    public SessionFactory buildSessionFactory(){
         Configuration configuration = new Configuration().configure();
         Class<?>[] classes = {Game.class, Category.class, Inventory.class, Customer.class, Order.class, OrderItem.class};
         for(Class<?> entity: classes){
@@ -35,7 +35,7 @@ public class HibernateConfig {
         return configuration.buildSessionFactory(registry);
     }
     @Bean
-    public static SessionFactory buildTestSessionFactory(){
+    public SessionFactory buildTestSessionFactory(){
         Configuration configuration = new Configuration().configure();
         Class<?>[] classes = {Game.class, Category.class, Inventory.class, Customer.class, Order.class, OrderItem.class};
         for(Class<?> entity: classes){
@@ -49,6 +49,7 @@ public class HibernateConfig {
 
         return configuration.buildSessionFactory(registry);
     }
+    @Primary
     @Bean
     public PlatformTransactionManager transactionManager(SessionFactory sessionFactory){
         return new HibernateTransactionManager(sessionFactory);

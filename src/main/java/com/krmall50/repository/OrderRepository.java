@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Repository
-@Transactional
+@Transactional(transactionManager = "transactionManager")
 public class OrderRepository{
     private final SessionFactory sessionFactory;
 
@@ -34,7 +34,6 @@ public class OrderRepository{
         sessionFactory.getCurrentSession().merge(entity);
         return entity.getId();
     }
-
     public List<Order> findAll() {
         return sessionFactory.getCurrentSession().createQuery("FROM Order", Order.class).list();
     }
