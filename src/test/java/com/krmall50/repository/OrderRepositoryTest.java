@@ -33,6 +33,7 @@ class OrderRepositoryTest {
     void saveTest() {
         Long id = orderRepository.save(order);
         assertNotNull(id);
+        assertEquals(id, order.getId());
     }
 
     @Test
@@ -40,6 +41,7 @@ class OrderRepositoryTest {
         Long savedId = orderRepository.save(order);
         Order found = orderRepository.find(savedId);
 
+        assertNotNull(found);
         assertEquals(savedId, found.getId());
     }
 
@@ -48,6 +50,7 @@ class OrderRepositoryTest {
         Long savedId = orderRepository.save(order);
         Long deletedId = orderRepository.remove(order);
 
+        assertNotNull(deletedId);
         assertEquals(savedId, deletedId);
     }
     @Test
@@ -56,6 +59,7 @@ class OrderRepositoryTest {
         order.setTotalPrice(BigDecimal.TEN);
         Long updateId = orderRepository.update(order);
 
+        assertNotNull(updateId);
         assertEquals(savedId, updateId);
     }
     @Test

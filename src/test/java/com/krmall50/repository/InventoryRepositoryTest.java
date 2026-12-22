@@ -43,6 +43,7 @@ class InventoryRepositoryTest {
         Inventory foundInventory = inventoryRepository.find(inventoryId);
 
         assertEquals(inventoryId, foundInventory.getId());
+        assertNotNull(foundInventory);
     }
     @Test
     void removeTest(){
@@ -50,6 +51,7 @@ class InventoryRepositoryTest {
         Long deletedId = inventoryRepository.remove(inventory);
 
         assertEquals(inventoryId, deletedId);
+        assertNotNull(deletedId);
     }
     @Test
     void updateTest(){
@@ -58,6 +60,7 @@ class InventoryRepositoryTest {
         Long updatedId = inventoryRepository.update(inventory);
 
         assertEquals(inventoryId, updatedId);
+        assertEquals(2, inventory.getQuantity());
     }
 
     Inventory createInventory(){

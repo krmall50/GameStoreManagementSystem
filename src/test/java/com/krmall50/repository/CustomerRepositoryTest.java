@@ -32,6 +32,7 @@ class CustomerRepositoryTest {
         Long id = customerRepository.save(customer);
 
         assertNotNull(id);
+        assertEquals(id, customer.getId());
     }
     @Test
     void findTest(){
@@ -39,6 +40,8 @@ class CustomerRepositoryTest {
         Customer customerFound = customerRepository.find(id);
 
         assertEquals(id, customerFound.getId());
+        assertNotNull(id);
+        assertNotNull(customerFound);
     }
     @Test
     void removeTest(){

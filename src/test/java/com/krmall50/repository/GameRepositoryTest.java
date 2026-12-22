@@ -49,7 +49,10 @@ class GameRepositoryTest {
         Long gameId = gameRepository.save(game);
         Game foundGame = gameRepository.find(gameId);
 
+        assertNotNull(foundGame);
         assertEquals(gameId, foundGame.getId());
+        assertEquals("test1", foundGame.getTitle());
+        assertEquals("test1", foundGame.getCategory().getName());
     }
     @Test
     void removeTest(){

@@ -34,6 +34,7 @@ class CategoryRepositoryTest {
         Long catId = categoryRepository.save(category);
 
         assertNotNull(catId);
+        assertEquals(catId, category.getId());
     }
     @Test
     void findTest(){
@@ -42,6 +43,7 @@ class CategoryRepositoryTest {
         Category foundCat = categoryRepository.find(catId);
 
         assertEquals(catId, foundCat.getId());
+        assertEquals("test1", foundCat.getName());
     }
     @Test
     void removeTest(){
@@ -57,6 +59,7 @@ class CategoryRepositoryTest {
         Long updatedId = categoryRepository.update(category);
 
         assertEquals(savedId, updatedId);
+        assertEquals("test", category.getDescription());
    }
 
    Category createCategory(){
