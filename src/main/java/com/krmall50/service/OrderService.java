@@ -40,10 +40,17 @@ public class OrderService {
         order.setStatus(Status.CONFIRMED);
         return orderRepository.update(order);
     }
-    public Long shipOrder(Order order){
+    public Long processOrder(Order order){
         if(order == null) return null;
         if(!exists(order)) return null;
         if(order.getStatus() != Status.CONFIRMED) return null;
+        order.setStatus(Status.PROCESSING);
+        return orderRepository.update(order);
+    }
+    public Long shipOrder(Order order){
+        if(order == null) return null;
+        if(!exists(order)) return null;
+        if(order.getStatus() != Status.PROCESSING) return null;
         order.setStatus(Status.SHIPPED);
         return orderRepository.update(order);
     }
@@ -71,16 +78,12 @@ public class OrderService {
     public Long update(Order order){
         if(!exists(order)) return null;
 
-        Status status = order.getStatus();
-        order.setStatus(Status.PROCESSING);
-
         BigDecimal total = BigDecimal.ZERO;
         List<OrderItem> orderItems = orderItemService.findByOrder(order);
 
         for(OrderItem orderItem: orderItems) total = total.add(orderItem.getPrice());
         order.setTotalPrice(total);
 
-        order.setStatus(status);
         return orderRepository.update(order);
     }
     public Long deleteOrder(Order order){
