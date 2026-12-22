@@ -31,6 +31,8 @@ public class OrderItemService {
         orderItem.setQuantity(quantity);
 
         Inventory inventory = inventoryService.findByGame(game);
+        if(!inventoryService.exists(inventory)) return null;
+        if(inventory.getQuantity() < 0) return null;
 
         int inventoryQuantity = inventory.getQuantity()-quantity;
         if (inventoryQuantity < 0) return null;
@@ -58,7 +60,7 @@ public class OrderItemService {
     public List<OrderItem> findAll(){
         return orderItemRepository.findAll();
     }
-    private boolean exists(OrderItem orderItem){
+    protected boolean exists(OrderItem orderItem){
         if(orderItem == null) return false;
         OrderItem orderItem1 = orderItemRepository.find(orderItem.getId());
         if (orderItem1 == null) return false;

@@ -44,7 +44,7 @@ public class InventoryService {
     public List<Inventory> findAll(){
         return inventoryRepository.findAll();
     }
-    private boolean exists(Inventory inventory){
+    protected boolean exists(Inventory inventory){
         if(inventory == null) return false;
         Inventory inventory1 = inventoryRepository.find(inventory.getId());
         if (inventory1 == null) return false;

@@ -11,7 +11,7 @@ public class Inventory {
     private Long id;
 
     @NotNull
-    @OneToOne(cascade = CascadeType.REMOVE)
+    @OneToOne
     @JoinColumn(name = "gameId")
     private Game game;
 

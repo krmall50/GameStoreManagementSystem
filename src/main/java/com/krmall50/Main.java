@@ -22,11 +22,11 @@ public class Main
     public static void main( String[] args )
     {
         ApplicationContext context = new AnnotationConfigApplicationContext(ApplicationContextConfig.class);
-        Game game = context.getBean(Game.class);
-        Customer customer = context.getBean(Customer.class);
-        Order order = context.getBean(Order.class);
-        Inventory inventory = context.getBean(Inventory.class);
-        OrderItem orderItem = context.getBean(OrderItem.class);
+        Game game = new Game();
+        Customer customer = new Customer();
+        Order order = new Order();
+        Inventory inventory = new Inventory();
+        OrderItem orderItem = new OrderItem();
 
         GameService gameService = context.getBean(GameService.class);
         CustomerService customerService = context.getBean(CustomerService.class);
