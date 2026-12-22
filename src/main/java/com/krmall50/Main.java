@@ -35,6 +35,8 @@ public class Main
         InventoryService inventoryService = context.getBean(InventoryService.class);
         OrderItemService orderItemService = context.getBean(OrderItemService.class);
 
-        categoryService.findAll().forEach(g -> System.out.println(g.getId()));
+        order = orderService.find(202L);
+        orderService.cancelOrder(order);
+
     }
 }

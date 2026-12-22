@@ -16,11 +16,13 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final OrderItemService orderItemService;
     private final CustomerService customerService;
+    private final InventoryService inventoryService;
 
-    public OrderService(@Autowired OrderRepository orderRepository, OrderItemService orderItemService, CustomerService customerService) {
+    public OrderService(OrderRepository orderRepository, OrderItemService orderItemService, CustomerService customerService, InventoryService inventoryService) {
         this.orderRepository = orderRepository;
         this.orderItemService = orderItemService;
         this.customerService = customerService;
+        this.inventoryService = inventoryService;
     }
 
     public Long save(Order order, Customer customer){
@@ -64,7 +66,15 @@ public class OrderService {
     public Long cancelOrder(Order order){
         if(order == null) return null;
         if(!exists(order)) return null;
-        if(order.getStatus() == Status.CANCELLED) return null;
+        if(order.getStatus() == Status.CANCELLED || order.getStatus() == Status.DELIVERED) return null;
+
+        List<OrderItem> items = orderItemService.findByOrder(order);
+        for(OrderItem item: items){
+            Inventory inventory = inventoryService.findByGame(item.getGame());
+            inventory.setQuantity(inventory.getQuantity() + item.getQuantity());
+            inventoryService.update(inventory);
+        }
+
         order.setStatus(Status.CANCELLED);
         return orderRepository.update(order);
     }

@@ -64,6 +64,7 @@ class OrderItemServiceTest {
 
         when(orderItemRepository.save(orderItem)).thenReturn(1L);
         when(gameService.exists(game)).thenReturn(true);
+        when(inventoryService.exists(inventory)).thenReturn(true);
         when(inventoryService.findByGame(game)).thenReturn(inventory);
         Long savedId = orderItemService.save(orderItem, game, 1);
 

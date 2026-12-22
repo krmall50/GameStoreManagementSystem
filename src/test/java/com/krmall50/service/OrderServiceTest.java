@@ -111,7 +111,7 @@ class OrderServiceTest {
     @Test
     void shipOrderTest(){
         order.setId(1L);
-        order.setStatus(Status.CONFIRMED);
+        order.setStatus(Status.PROCESSING);
 
         when(orderRepository.find(1L)).thenReturn(order);
         when(orderRepository.update(order)).thenReturn(1L);
