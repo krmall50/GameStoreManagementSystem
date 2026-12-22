@@ -61,13 +61,11 @@ class OrderItemRepositoryTest {
         Long updatedId = orderItemRepository.update(orderItem);
         assertEquals(savedId, updatedId);
     }
-//
-//    @Test
-//    void findAllTest(){
-//        orderItemRepository.save(orderItem);
-//
-//        assertEquals(1, orderItemRepository.findAll().size());
-//    }
+    @Test
+    void findAllTest(){
+        orderItemRepository.save(orderItem);
+        assertEquals(1, orderItemRepository.findAll().size());
+    }
 
     OrderItem createOrderItem(){
         Category category = new Category();

@@ -58,13 +58,11 @@ class OrderRepositoryTest {
 
         assertEquals(savedId, updateId);
     }
-
-//    @Test
-//    void findAllTest(){
-//        orderRepository.save(order);
-//
-//        assertEquals(1, orderRepository.findAll().size());
-//    }
+    @Test
+    void findAllTest(){
+        orderRepository.save(order);
+        assertEquals(1, orderRepository.findAll().size());
+    }
 
     Order createOrder(){
         Customer customer = new Customer();

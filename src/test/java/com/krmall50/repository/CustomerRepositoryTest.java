@@ -62,12 +62,9 @@ class CustomerRepositoryTest {
         customer.setEmail("test");
         return customer;
     }
-//    @Test
-//    void findAllTest(){
-//        Category category = new Category();
-//        category.setName("test1");
-//        categoryRepository.save(category);
-//
-//        assertEquals(1, categoryRepository.findAll().size());
-//    }
+    @Test
+    void findAllTest(){
+        customerRepository.save(customer);
+        assertEquals(1, customerRepository.findAll().size());
+    }
 }
