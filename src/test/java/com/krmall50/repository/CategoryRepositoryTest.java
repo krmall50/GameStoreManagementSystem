@@ -64,12 +64,13 @@ class CategoryRepositoryTest {
        category.setName("test1");
        return category;
    }
-//    @Test
-//    void findAllTest(){
-//        Category category = new Category();
-//        category.setName("test1");
-//        categoryRepository.save(category);
-//
-//        assertEquals(1, categoryRepository.findAll().size());
-//    }
+    @Test
+    void findAllTest(){
+        Long id = categoryRepository.save(category);
+        System.out.println("save: " + id);
+        Category id1 = categoryRepository.find(id);
+        System.out.println("Found: " + id1.getId());
+
+        assertEquals(1, categoryRepository.findAll().size());
+    }
 }

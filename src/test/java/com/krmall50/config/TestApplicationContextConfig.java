@@ -4,6 +4,8 @@ import com.krmall50.repository.*;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.*;
+import org.springframework.orm.jpa.hibernate.HibernateTransactionManager;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @Configuration
@@ -40,5 +42,10 @@ public class TestApplicationContextConfig {
     @Primary
     public OrderItemRepository testOrderItemRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
         return new OrderItemRepository(sessionFactory);
+    }
+    @Primary
+    @Bean
+    public PlatformTransactionManager testTransactionManager(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
+        return new HibernateTransactionManager(sessionFactory);
     }
 }

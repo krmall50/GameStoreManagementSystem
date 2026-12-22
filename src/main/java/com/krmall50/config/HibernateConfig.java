@@ -1,20 +1,18 @@
 package com.krmall50.config;
 
 import com.krmall50.model.*;
-import com.krmall50.repository.GameRepository;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.springframework.beans.factory.annotation.Qualifier;
+
 import org.springframework.context.annotation.Bean;
 import org.hibernate.cfg.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.orm.jpa.hibernate.HibernateTransactionManager;
 import org.springframework.orm.jpa.hibernate.SpringSessionContext;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.TransactionManager;
 import org.springframework.transaction.*;
-import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+
 
 @Component
 public class HibernateConfig {
@@ -49,7 +47,6 @@ public class HibernateConfig {
 
         return configuration.buildSessionFactory(registry);
     }
-    @Primary
     @Bean
     public PlatformTransactionManager transactionManager(SessionFactory sessionFactory){
         return new HibernateTransactionManager(sessionFactory);
