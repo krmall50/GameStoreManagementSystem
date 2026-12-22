@@ -1,5 +1,6 @@
 package com.krmall50.repository;
 
+import com.krmall50.model.Game;
 import com.krmall50.model.Order;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,8 +32,8 @@ public class OrderRepository{
     }
 
     public Long update(Order entity) {
-        sessionFactory.getCurrentSession().merge(entity);
-        return entity.getId();
+        Order managed = sessionFactory.getCurrentSession().merge(entity);
+        return managed.getId();
     }
     public List<Order> findAll() {
         return sessionFactory.getCurrentSession().createQuery("FROM Order", Order.class).list();

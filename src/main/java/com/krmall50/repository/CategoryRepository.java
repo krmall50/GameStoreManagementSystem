@@ -1,6 +1,7 @@
 package com.krmall50.repository;
 
 import com.krmall50.model.Category;
+import com.krmall50.model.Game;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,8 +32,8 @@ public class CategoryRepository{
     }
 
     public Long update(Category entity) {
-        sessionFactory.getCurrentSession().merge(entity);
-        return entity.getId();
+        Category managed = sessionFactory.getCurrentSession().merge(entity);
+        return managed.getId();
     }
 
     public List<Category> findAll() {

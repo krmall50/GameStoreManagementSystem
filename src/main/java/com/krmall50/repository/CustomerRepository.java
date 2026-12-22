@@ -1,6 +1,7 @@
 package com.krmall50.repository;
 
 import com.krmall50.model.Customer;
+import com.krmall50.model.Game;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,8 +31,8 @@ public class CustomerRepository{
     }
 
     public Long update(Customer entity) {
-        sessionFactory.getCurrentSession().merge(entity);
-        return entity.getId();
+        Customer managed = sessionFactory.getCurrentSession().merge(entity);
+        return managed.getId();
     }
     public List<Customer> findAll(){
         return sessionFactory.getCurrentSession().createQuery("FROM Customer", Customer.class).list();

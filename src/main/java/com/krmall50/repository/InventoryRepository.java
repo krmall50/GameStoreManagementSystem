@@ -33,8 +33,8 @@ public class InventoryRepository{
     }
 
     public Long update(Inventory entity) {
-        sessionFactory.getCurrentSession().merge(entity);
-        return entity.getId();
+        Inventory managed = sessionFactory.getCurrentSession().merge(entity);
+        return managed.getId();
     }
 
     public List<Inventory> findAll() {

@@ -1,5 +1,7 @@
 package com.krmall50.repository;
 
+import com.krmall50.model.Game;
+import com.krmall50.model.Inventory;
 import com.krmall50.model.Order;
 import com.krmall50.model.OrderItem;
 import org.hibernate.SessionFactory;
@@ -36,8 +38,8 @@ public class OrderItemRepository {
     }
 
     public Long update(OrderItem entity) {
-        sessionFactory.getCurrentSession().merge(entity);
-        return entity.getId();
+        OrderItem managed = sessionFactory.getCurrentSession().merge(entity);
+        return managed.getId();
     }
 
     public List<OrderItem> findAll() {

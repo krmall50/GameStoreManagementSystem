@@ -32,8 +32,8 @@ public class GameRepository {
     }
 
     public Long update(Game entity) {
-        sessionFactory.getCurrentSession().merge(entity);
-        return entity.getId();
+        Game managed = sessionFactory.getCurrentSession().merge(entity);
+        return managed.getId();
     }
 
     public List<Game> findAll(){
