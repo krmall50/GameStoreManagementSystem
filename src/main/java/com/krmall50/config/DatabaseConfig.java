@@ -26,17 +26,4 @@ public class DatabaseConfig {
         dataSource = new HikariDataSource(config);
         return dataSource;
     }
-    @Bean
-    public static DataSource getTestDataSource(){
-        final HikariConfig config = new HikariConfig();
-        final HikariDataSource dataSource;
-        config.setJdbcUrl(dotenv.get("DB_URL_TEST"));
-        config.setUsername(dotenv.get("DB_USERNAME"));
-        config.setPassword(dotenv.get("DB_PASSWORD"));
-
-        config.setMaximumPoolSize(20);
-        config.setMinimumIdle(2);
-        dataSource = new HikariDataSource(config);
-        return dataSource;
-    }
 }
