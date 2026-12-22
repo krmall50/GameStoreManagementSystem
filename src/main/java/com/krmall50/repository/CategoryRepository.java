@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collections;
 import java.util.List;
 
-@Transactional
 @Repository
 public class CategoryRepository{
     private final SessionFactory sessionFactory;
@@ -38,10 +37,5 @@ public class CategoryRepository{
 
     public List<Category> findAll() {
         return sessionFactory.getCurrentSession().createQuery("FROM Category", Category.class).list();
-    }
-
-    @Deprecated
-    public void clearTable(){
-        sessionFactory.getCurrentSession().createQuery("DELETE FROM Category", null);
     }
 }

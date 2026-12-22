@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Repository
-@Transactional
 public class GameRepository {
     private final SessionFactory sessionFactory;
 
@@ -38,10 +37,6 @@ public class GameRepository {
 
     public List<Game> findAll(){
         return sessionFactory.getCurrentSession().createQuery("FROM Game", Game.class).list();
-    }
-    @Deprecated
-    public void clearTable(){
-        sessionFactory.getCurrentSession().createQuery("DELETE FROM Game", null);
     }
 
 }

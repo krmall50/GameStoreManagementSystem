@@ -13,7 +13,6 @@ import java.util.Collections;
 import java.util.List;
 
 @Repository
-@Transactional
 public class OrderItemRepository {
     private final SessionFactory sessionFactory;
 

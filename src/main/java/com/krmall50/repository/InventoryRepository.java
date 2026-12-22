@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 
 @Repository
-@Transactional
 public class InventoryRepository{
     private final SessionFactory sessionFactory;
 

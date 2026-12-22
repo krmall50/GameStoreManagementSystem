@@ -16,9 +16,15 @@ public class PerformanceAspect {
     @Around("allFunctions()")
     public Object logPerformance(ProceedingJoinPoint pjp) throws Throwable{
         long start = System.nanoTime();
-        Object result = pjp.proceed();
-        long time = (System.nanoTime() - start) / 1000000;
-        System.out.println("Method " + pjp.getSignature() + " executed in " + time + "ms.");
-        return result;
+        try{
+            Object result = pjp.proceed();
+            long time = (System.nanoTime() - start) / 1000000;
+            System.out.println("Method " + pjp.getSignature() + " executed in " + time + "ms.");
+            return result;
+        } catch (Throwable throwable){
+            long time = (System.nanoTime() - start) / 1000000;
+            System.out.println("Method " + pjp.getSignature() + " failed in " + time + "ms.");
+            throw throwable;
+        }
     }
 }
