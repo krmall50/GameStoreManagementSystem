@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
-@Component
 @Entity
 public class Inventory {
     @Id

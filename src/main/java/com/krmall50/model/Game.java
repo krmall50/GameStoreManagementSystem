@@ -12,7 +12,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Component
 public class Game {
     public Game() {}
     @Id

@@ -8,7 +8,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Entity
-@Component
 public class OrderItem {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
