@@ -49,12 +49,17 @@ public class OrderItemService {
     public List<OrderItem> findByOrder(Order order){
         return orderItemRepository.findByOrder(order);
     }
-    public Long remove(OrderItem orderItem){
-        if(!exists(orderItem)) return null;
-        return orderItemRepository.remove(orderItem);
-    }
+
     public Long update(OrderItem orderItem){
         if(!exists(orderItem)) return null;
+
+        Inventory inventory = inventoryService.findByGame(orderItem.getGame());
+        int quantity = (orderItemRepository.find(orderItem.getId()).getQuantity() + inventory.getQuantity()) - orderItem.getQuantity();
+        if(quantity < 0) return null;
+
+        inventory.setQuantity(quantity);
+        inventoryService.update(inventory);
+
         return orderItemRepository.update(orderItem);
     }
     public List<OrderItem> findAll(){

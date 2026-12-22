@@ -34,8 +34,11 @@ public class Main
         OrderService orderService = context.getBean(OrderService.class);
         InventoryService inventoryService = context.getBean(InventoryService.class);
         OrderItemService orderItemService = context.getBean(OrderItemService.class);
+        HelperOrderService helperOrderService = context.getBean(HelperOrderService.class);
 
-        order = orderService.find(1252L);
-        System.out.println(order.getId());
+//        helperOrderService.remove(orderItemService.find(1702L));
+        orderItem = orderItemService.find(1802L);
+        orderItem.setQuantity(1);
+        orderItemService.update(orderItem);
     }
 }
