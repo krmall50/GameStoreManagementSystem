@@ -89,6 +89,13 @@ class GameServiceTest {
     }
 
     @Test
-    void updateNonExistingTest(){}
+    void updateNonExistingTest(){
+        game.setId(1L);
+        when(gameRepository.find(game.getId())).thenReturn(null);
+
+        Long id = gameService.update(game);
+
+        assertNull(id);
+    }
 
 }
