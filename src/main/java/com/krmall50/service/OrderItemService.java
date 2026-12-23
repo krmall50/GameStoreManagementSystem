@@ -25,12 +25,14 @@ public class OrderItemService {
     public Long save(OrderItem orderItem, Game game, int quantity){
         if (orderItem == null) return null;
         if (orderItem.getOrder() == null) return null;
+        if (quantity < 0) return null;
 
         if(!gameService.exists(game)) return null;
         orderItem.setGame(game);
         orderItem.setQuantity(quantity);
 
         Inventory inventory = inventoryService.findByGame(game);
+        if (inventory == null) return null;
         if(!inventoryService.exists(inventory)) return null;
         if(inventory.getQuantity() < 0) return null;
 

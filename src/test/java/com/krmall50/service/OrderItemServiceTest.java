@@ -110,4 +110,18 @@ class OrderItemServiceTest {
 
         assertEquals(new ArrayList<OrderItem>(), orderItemList);
     }
+    @Test
+    void negativeQuantityTest(){
+        Long id = orderItemService.save(orderItem, new Game(), -1);
+
+        assertNull(id);
+    }
+
+    @Test
+    void nonExistingInventory(){
+        Game game = new Game();
+        Long id = orderItemService.save(orderItem, game, 2);
+
+        assertNull(id);
+    }
 }
