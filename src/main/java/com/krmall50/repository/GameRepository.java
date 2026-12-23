@@ -1,6 +1,9 @@
 package com.krmall50.repository;
 
+import com.krmall50.model.Category;
+import com.krmall50.model.Customer;
 import com.krmall50.model.Game;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -26,8 +29,13 @@ public class GameRepository {
     }
 
     public Long remove(Game entity) {
-        sessionFactory.getCurrentSession().remove(entity);
-        return entity.getId();
+        Session session = sessionFactory.getCurrentSession();
+        Game managed = session.find(Game.class, entity.getId());
+        if(managed != null) {
+            session.remove(managed);
+            return managed.getId();
+        }
+        return null;
     }
 
     public Long update(Game entity) {

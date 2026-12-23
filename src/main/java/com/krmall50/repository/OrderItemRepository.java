@@ -1,9 +1,7 @@
 package com.krmall50.repository;
 
-import com.krmall50.model.Game;
-import com.krmall50.model.Inventory;
-import com.krmall50.model.Order;
-import com.krmall50.model.OrderItem;
+import com.krmall50.model.*;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -32,8 +30,13 @@ public class OrderItemRepository {
     }
 
     public Long remove(OrderItem entity) {
-        sessionFactory.getCurrentSession().remove(entity);
-        return entity.getId();
+        Session session = sessionFactory.getCurrentSession();
+        OrderItem managed = session.find(OrderItem.class, entity.getId());
+        if(managed != null) {
+            session.remove(managed);
+            return managed.getId();
+        }
+        return null;
     }
 
     public Long update(OrderItem entity) {

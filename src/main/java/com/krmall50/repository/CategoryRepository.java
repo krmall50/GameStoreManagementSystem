@@ -1,7 +1,9 @@
 package com.krmall50.repository;
 
 import com.krmall50.model.Category;
+import com.krmall50.model.Customer;
 import com.krmall50.model.Game;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,9 +28,10 @@ public class CategoryRepository{
     }
 
     public Long remove(Category entity) {
-        Category managed = sessionFactory.getCurrentSession().find(Category.class, entity.getId());
+        Session session = sessionFactory.getCurrentSession();
+        Category managed = session.find(Category.class, entity.getId());
         if(managed != null) {
-            sessionFactory.getCurrentSession().remove(managed);
+            session.remove(managed);
             return managed.getId();
         }
         return null;
