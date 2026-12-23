@@ -1,9 +1,6 @@
 package com.krmall50.service;
 
-import com.krmall50.model.Category;
-import com.krmall50.model.Customer;
-import com.krmall50.model.Order;
-import com.krmall50.model.Status;
+import com.krmall50.model.*;
 import com.krmall50.repository.CustomerRepository;
 import com.krmall50.repository.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,6 +26,8 @@ class OrderServiceTest {
     CustomerService customerServiceMock;
     @Mock
     OrderItemService orderItemServiceMock;
+    @Mock
+    InventoryService inventoryService;
     @InjectMocks
     OrderService orderService;
 
@@ -143,5 +142,36 @@ class OrderServiceTest {
         Long id = orderService.cancelOrder(order);
 
         assertEquals(1L, id);
+    }
+
+    @Test
+    void cancelOrderRestockInventoryTest(){
+        order.setStatus(Status.CONFIRMED);
+        order.setId(1L);
+
+        List<OrderItem> items = new ArrayList<>();
+
+        Game game = new Game();
+
+        OrderItem item = new OrderItem();
+        item.setQuantity(1);
+        item.setGame(game);
+        items.add(item);
+
+        Inventory inventory = new Inventory();
+        inventory.setId(1L);
+        inventory.setQuantity(1);
+
+        when(orderRepository.find(order.getId())).thenReturn(order);
+        when(orderItemServiceMock.findByOrder(order)).thenReturn(items);
+        when(inventoryService.findByGame(game)).thenReturn(inventory);
+        when(inventoryService.update(inventory)).thenReturn(1L);
+        when(orderRepository.update(order)).thenReturn(1L);
+
+        Long id = orderService.cancelOrder(order);
+
+        assertEquals(2, inventory.getQuantity());
+        assertNotNull(id);
+        assertEquals(Status.CANCELLED, order.getStatus());
     }
 }

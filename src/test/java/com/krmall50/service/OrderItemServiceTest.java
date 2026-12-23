@@ -120,6 +120,9 @@ class OrderItemServiceTest {
     @Test
     void nonExistingInventoryTest(){
         Game game = new Game();
+        when(inventoryService.findByGame(game)).thenReturn(null);
+        when(gameService.exists(game)).thenReturn(true);
+
         Long id = orderItemService.save(orderItem, game, 2);
 
         assertNull(id);
