@@ -34,7 +34,7 @@ public class OrderItemService {
         Inventory inventory = inventoryService.findByGame(game);
         if (inventory == null) return null;
         if(!inventoryService.exists(inventory)) return null;
-        if(inventory.getQuantity() < 0) return null;
+        if(inventory.getQuantity() <= 0) return null;
 
         int inventoryQuantity = inventory.getQuantity()-quantity;
         if (inventoryQuantity < 0) return null;

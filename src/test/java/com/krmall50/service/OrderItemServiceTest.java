@@ -118,8 +118,23 @@ class OrderItemServiceTest {
     }
 
     @Test
-    void nonExistingInventory(){
+    void nonExistingInventoryTest(){
         Game game = new Game();
+        Long id = orderItemService.save(orderItem, game, 2);
+
+        assertNull(id);
+    }
+    @Test
+    void outOfStockTest(){
+        Inventory inventory = new Inventory();
+        inventory.setQuantity(1);
+
+        Game game = new Game();
+
+        when(gameService.exists(game)).thenReturn(true);
+        when(inventoryService.findByGame(game)).thenReturn(inventory);
+        when(inventoryService.exists(inventory)).thenReturn(true);
+
         Long id = orderItemService.save(orderItem, game, 2);
 
         assertNull(id);
