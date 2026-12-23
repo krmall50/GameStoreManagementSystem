@@ -35,7 +35,7 @@ public class Game {
     @JoinColumn(name = "categoryId")
     private Category category;
 
-    @OneToMany(mappedBy = "game", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "game")
     private List<OrderItem> orderItems;
 
     public long getId() {
