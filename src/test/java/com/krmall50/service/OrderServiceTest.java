@@ -185,4 +185,14 @@ class OrderServiceTest {
 
         assertNull(id);
     }
+
+    @Test
+    void confirmConfirmedOrderTest(){
+        order.setStatus(Status.CONFIRMED);
+        order.setId(1L);
+
+        Long id = orderService.confirmOrder(order);
+
+        assertNull(id);
+    }
 }

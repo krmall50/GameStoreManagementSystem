@@ -88,4 +88,7 @@ class GameServiceTest {
         assertEquals(new ArrayList<Game>(), games);
     }
 
+    @Test
+    void updateNonExistingTest(){}
+
 }
