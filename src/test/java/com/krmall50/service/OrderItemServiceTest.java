@@ -25,8 +25,14 @@ class OrderItemServiceTest {
     private GameService gameService;
     @Mock
     private InventoryService inventoryService;
+    @Mock
+    private OrderService orderService;
+    @Mock
+    private OrderItemService orderItemServiceMock;
     @InjectMocks
     private OrderItemService orderItemService;
+    @InjectMocks
+    private HelperOrderService helperOrderService;
 
     private OrderItem orderItem;
 
@@ -75,8 +81,8 @@ class OrderItemServiceTest {
         orderItem.setId(1L);
 
         when(orderItemRepository.remove(orderItem)).thenReturn(1L);
-        when(orderItemRepository.find(1L)).thenReturn(orderItem);
-        Long removedId = orderItemService.remove(orderItem);
+        when(orderItemServiceMock.exists(orderItem)).thenReturn(true);
+        Long removedId = helperOrderService.removeOrderItem(orderItem);
 
         assertEquals(1L, removedId);
     }
@@ -84,9 +90,14 @@ class OrderItemServiceTest {
     @Test
     void updateTest(){
         orderItem.setId(1L);
+        orderItem.setQuantity(2);
+
+        Inventory inventory = new Inventory();
+        inventory.setQuantity(5);
 
         when(orderItemRepository.update(orderItem)).thenReturn(1L);
         when(orderItemRepository.find(1L)).thenReturn(orderItem);
+        when(inventoryService.findByGame(orderItem.getGame())).thenReturn(inventory);
         Long updatedId = orderItemService.update(orderItem);
 
         assertEquals(1L, updatedId);

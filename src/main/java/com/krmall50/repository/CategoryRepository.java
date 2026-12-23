@@ -26,8 +26,12 @@ public class CategoryRepository{
     }
 
     public Long remove(Category entity) {
-        sessionFactory.getCurrentSession().remove(entity);
-        return entity.getId();
+        Category managed = sessionFactory.getCurrentSession().find(Category.class, entity.getId());
+        if(managed != null) {
+            sessionFactory.getCurrentSession().remove(managed);
+            return managed.getId();
+        }
+        return null;
     }
 
     public Long update(Category entity) {
