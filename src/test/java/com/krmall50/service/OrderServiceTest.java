@@ -174,4 +174,15 @@ class OrderServiceTest {
         assertNotNull(id);
         assertEquals(Status.CANCELLED, order.getStatus());
     }
+
+    @Test
+    void cancelDeliveredOrderTest(){
+        order.setStatus(Status.DELIVERED);
+        order.setId(1L);
+
+        when(orderRepository.find(order.getId())).thenReturn(order);
+        Long id = orderService.cancelOrder(order);
+
+        assertNull(id);
+    }
 }
