@@ -1,7 +1,6 @@
 package com.krmall50.service;
 
 import com.krmall50.model.*;
-import com.krmall50.repository.CategoryRepository;
 import com.krmall50.repository.OrderItemRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -28,8 +28,6 @@ public class OrderItemService {
         if (quantity < 0) return null;
 
         if(!gameService.exists(game)) return null;
-        orderItem.setGame(game);
-        orderItem.setQuantity(quantity);
 
         Inventory inventory = inventoryService.findByGame(game);
         if (inventory == null) return null;
@@ -37,7 +35,10 @@ public class OrderItemService {
         if(inventory.getQuantity() <= 0) return null;
 
         int inventoryQuantity = inventory.getQuantity()-quantity;
+
         if (inventoryQuantity < 0) return null;
+        orderItem.setGame(game);
+        orderItem.setQuantity(quantity);
 
         inventory.setQuantity(inventoryQuantity);
         orderItem.setPrice(new BigDecimal(quantity).multiply(game.getPrice()));
