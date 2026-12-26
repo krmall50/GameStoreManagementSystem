@@ -58,7 +58,7 @@ public class OrderItemService {
 
         Inventory inventory = inventoryService.findByGame(orderItem.getGame());
         int quantity = (orderItemRepository.find(orderItem.getId()).getQuantity() + inventory.getQuantity()) - orderItem.getQuantity();
-        if(quantity < 0) return null;
+        if(quantity <= 0) return null;
 
         inventory.setQuantity(quantity);
         inventoryService.update(inventory);

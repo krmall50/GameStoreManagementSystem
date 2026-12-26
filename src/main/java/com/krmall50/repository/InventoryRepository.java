@@ -49,6 +49,6 @@ public class InventoryRepository{
     }
     public Inventory findByGame(Game game){
         return sessionFactory.getCurrentSession()
-                .createQuery("FROM Inventory inv where inv.game = :game", Inventory.class).setParameter("game", game).getSingleResult();
+                .createQuery("FROM Inventory inv where inv.game = :game", Inventory.class).setParameter("game", game).uniqueResult();
     }
 }
