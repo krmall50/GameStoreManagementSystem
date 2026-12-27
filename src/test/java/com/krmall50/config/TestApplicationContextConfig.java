@@ -25,36 +25,6 @@ import javax.sql.DataSource;
 @EnableAspectJAutoProxy
 public class TestApplicationContextConfig {
     private final static Dotenv dotenv = Dotenv.load();
-    @Bean
-    @Primary
-    public GameRepository testGameRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
-        return new GameRepository(sessionFactory);
-    }
-    @Bean
-    @Primary
-    public CategoryRepository testCategoryRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
-        return new CategoryRepository(sessionFactory);
-    }
-    @Bean
-    @Primary
-    public CustomerRepository testCustomerRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
-        return new CustomerRepository(sessionFactory);
-    }
-    @Bean
-    @Primary
-    public InventoryRepository testInventoryRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
-        return new InventoryRepository(sessionFactory);
-    }
-    @Bean
-    @Primary
-    public OrderRepository testOrderRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
-        return new OrderRepository(sessionFactory);
-    }
-    @Bean
-    @Primary
-    public OrderItemRepository testOrderItemRepository(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){
-        return new OrderItemRepository(sessionFactory);
-    }
     @Primary
     @Bean
     public PlatformTransactionManager testTransactionManager(@Qualifier("buildTestSessionFactory") SessionFactory sessionFactory){

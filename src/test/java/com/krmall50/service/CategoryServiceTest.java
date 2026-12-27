@@ -96,8 +96,9 @@ public class CategoryServiceTest {
             categoryServiceRollback.updateRollbackTest(category);
         });
         Category category1 = categoryServiceRollback.find(id);
-        assertEquals("test", category1.getName());
+
         assertNotNull(category1);
+        assertEquals("test", category1.getName());
 
         categoryServiceRollback.remove(category1);
     }
