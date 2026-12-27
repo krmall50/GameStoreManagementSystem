@@ -38,7 +38,8 @@ public class Main
 
 //        helperOrderService.remove(orderItemService.find(1702L));
         orderItem = orderItemService.find(1802L);
-        orderItem.setQuantity(1);
+        orderItem.setGame(gameService.find(1602L));
+        orderItem.setQuantity(2);
         orderItemService.update(orderItem);
     }
 }
