@@ -36,10 +36,7 @@ public class Main
         OrderItemService orderItemService = context.getBean(OrderItemService.class);
         HelperOrderService helperOrderService = context.getBean(HelperOrderService.class);
 
-//        helperOrderService.remove(orderItemService.find(1702L));
-        orderItem = orderItemService.find(1802L);
-        orderItem.setGame(gameService.find(1602L));
-        orderItem.setQuantity(2);
-        orderItemService.update(orderItem);
+        helperOrderService.removeOrderItem(orderItemService.find(1802L));
+
     }
 }
