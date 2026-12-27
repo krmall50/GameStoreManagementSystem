@@ -1,23 +1,17 @@
 package com.krmall50.service;
 
 
-import com.krmall50.config.ApplicationContextConfig;
-import com.krmall50.config.DatabaseConfig;
-import com.krmall50.config.HibernateConfig;
+import com.krmall50.config.TestApplicationContextConfig;
 import com.krmall50.model.Category;
 import com.krmall50.repository.CategoryRepository;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.exceptions.base.MockitoException;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,11 +19,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
+@SpringJUnitConfig(TestApplicationContextConfig.class)
 @ExtendWith(MockitoExtension.class)
 public class CategoryServiceTest {
     @Mock
-    private CategoryRepository categoryRepository;
-
+    private CategoryRepository categoryRepositoryMock;
+    @Autowired
+    private CategoryService categoryServiceRollback;
     @InjectMocks
     private CategoryService categoryService;
     private Category category;
@@ -49,7 +45,7 @@ public class CategoryServiceTest {
     void findTest(){
         category.setId(1L);
 
-        when(categoryRepository.find(1L)).thenReturn(category);
+        when(categoryRepositoryMock.find(1L)).thenReturn(category);
 
         Category result = categoryService.find(1L);
 
@@ -58,7 +54,7 @@ public class CategoryServiceTest {
     }
     @Test
     void saveTest(){
-        when(categoryRepository.save(category)).thenReturn(1L);
+        when(categoryRepositoryMock.save(category)).thenReturn(1L);
         Long savedId = categoryService.save(category);
 
         assertEquals(1L, savedId);
@@ -67,8 +63,8 @@ public class CategoryServiceTest {
     void removeTest(){
         category.setId(1L);
 
-        when(categoryRepository.remove(category)).thenReturn(1L);
-        when(categoryRepository.find(1L)).thenReturn(category);
+        when(categoryRepositoryMock.remove(category)).thenReturn(1L);
+        when(categoryRepositoryMock.find(1L)).thenReturn(category);
         Long removedId = categoryService.remove(category);
 
         assertEquals(1L, removedId);
@@ -78,8 +74,8 @@ public class CategoryServiceTest {
     void updateTest(){
         category.setId(1L);
 
-        when(categoryRepository.update(category)).thenReturn(1L);
-        when(categoryRepository.find(1L)).thenReturn(category);
+        when(categoryRepositoryMock.update(category)).thenReturn(1L);
+        when(categoryRepositoryMock.find(1L)).thenReturn(category);
         Long updatedId = categoryService.update(category);
 
         assertEquals(1L, updatedId);
@@ -87,9 +83,22 @@ public class CategoryServiceTest {
 
     @Test
     void findAllTest(){
-        when(categoryRepository.findAll()).thenReturn(new ArrayList<Category>());
+        when(categoryRepositoryMock.findAll()).thenReturn(new ArrayList<Category>());
         List<Category> categories = categoryService.findAll();
 
         assertEquals(new ArrayList<Category>(), categories);
+    }
+    @Test
+    void rollbackTest(){
+        Long id = categoryServiceRollback.save(category);
+        category.setName("updated");
+        assertThrows(RuntimeException.class, () -> {
+            categoryServiceRollback.updateRollbackTest(category);
+        });
+        Category category1 = categoryServiceRollback.find(id);
+        assertEquals("test", category1.getName());
+        assertNotNull(category1);
+
+        categoryServiceRollback.remove(category1);
     }
 }

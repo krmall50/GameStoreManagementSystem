@@ -36,6 +36,11 @@ public class CategoryService {
         if(!exists(category)) return null;
         return categoryRepository.update(category);
     }
+    public Long updateRollbackTest(Category category){
+        if(!exists(category)) return null;
+        categoryRepository.update(category);
+        throw new RuntimeException("testing rollback");
+    }
     public List<Category> findAll(){
         return categoryRepository.findAll();
     }
