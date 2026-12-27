@@ -36,11 +36,6 @@ public class CategoryService {
         if(!exists(category)) return null;
         return categoryRepository.update(category);
     }
-    public Long updateRollbackTest(Category category){
-        if(!exists(category)) return null;
-        categoryRepository.update(category);
-        throw new RuntimeException("testing rollback");
-    }
     public List<Category> findAll(){
         return categoryRepository.findAll();
     }
@@ -50,5 +45,11 @@ public class CategoryService {
         Category category1 = categoryRepository.find(category.getId());
         if (category1 == null) return false;
         return category1.getId() == category.getId();
+    }
+    @Deprecated
+    public Long updateRollbackTest(Category category){
+        if(!exists(category)) return null;
+        categoryRepository.update(category);
+        throw new RuntimeException("testing rollback");
     }
 }

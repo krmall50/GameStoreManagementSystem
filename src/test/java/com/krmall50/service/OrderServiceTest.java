@@ -166,6 +166,7 @@ class OrderServiceTest {
         when(orderItemServiceMock.findByOrder(order)).thenReturn(items);
         when(inventoryService.findByGame(game)).thenReturn(inventory);
         when(inventoryService.update(inventory)).thenReturn(1L);
+        when(inventoryService.exists(inventory)).thenReturn(true);
         when(orderRepository.update(order)).thenReturn(1L);
 
         Long id = orderService.cancelOrder(order);

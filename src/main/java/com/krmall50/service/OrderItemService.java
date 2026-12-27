@@ -26,7 +26,7 @@ public class OrderItemService {
     public Long save(OrderItem orderItem, Game game, int quantity){
         if (orderItem == null) return null;
         if (orderItem.getOrder() == null) return null;
-        if (quantity < 0) return null;
+        if (quantity <= 0) return null;
 
         if(!gameService.exists(game)) return null;
 

@@ -71,6 +71,7 @@ public class OrderService {
         List<OrderItem> items = orderItemService.findByOrder(order);
         for(OrderItem item: items){
             Inventory inventory = inventoryService.findByGame(item.getGame());
+            if (!inventoryService.exists(inventory)) return null;
             inventory.setQuantity(inventory.getQuantity() + item.getQuantity());
             inventoryService.update(inventory);
         }
