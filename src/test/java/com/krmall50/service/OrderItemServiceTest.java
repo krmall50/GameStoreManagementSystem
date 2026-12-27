@@ -95,6 +95,9 @@ class OrderItemServiceTest {
     void updateTest(){
         orderItem.setId(1L);
         orderItem.setQuantity(2);
+        Game game = new Game();
+        game.setId(1L);
+        orderItem.setGame(game);
 
         Inventory inventory = new Inventory();
         inventory.setQuantity(5);
@@ -102,6 +105,7 @@ class OrderItemServiceTest {
         when(orderItemRepository.update(orderItem)).thenReturn(1L);
         when(orderItemRepository.find(1L)).thenReturn(orderItem);
         when(inventoryService.findByGame(orderItem.getGame())).thenReturn(inventory);
+        when(orderItemRepository.find(orderItem.getId())).thenReturn(orderItem);
         Long updatedId = orderItemService.update(orderItem);
 
         assertEquals(1L, updatedId);

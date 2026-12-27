@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Transactional
@@ -59,18 +60,19 @@ public class OrderItemService {
         OrderItem orderItem1 = orderItemRepository.find(orderItem.getId());
         Game oldGame = orderItem1.getGame();
 
-        if (oldGame != orderItem.getGame()){
-            Inventory oldInventory = inventoryService.findByGame(oldGame);
-            oldInventory.setQuantity(oldInventory.getQuantity() + orderItem1.getQuantity());
-            inventoryService.update(oldInventory);
-        }
         Inventory inventory = inventoryService.findByGame(orderItem.getGame());
 
         if (inventory == null) return null;
         if (inventory.getQuantity() <= 0) return null;
 
         int quantity = inventory.getQuantity() - orderItem.getQuantity();
-        if(quantity <= 0) return null;
+        if(quantity < 0) return null;
+
+        if (Objects.equals(oldGame.getId(), orderItem.getGame().getId())) {
+            Inventory oldInventory = inventoryService.findByGame(oldGame);
+            oldInventory.setQuantity(oldInventory.getQuantity() + orderItem1.getQuantity());
+            inventoryService.update(oldInventory);
+        }
 
         inventory.setQuantity(quantity);
         inventoryService.update(inventory);
