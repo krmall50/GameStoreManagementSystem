@@ -78,9 +78,14 @@ class OrderItemServiceTest {
     @Test
     void removeTest(){
         orderItem.setId(1L);
+        Inventory inventory  = new Inventory();
+        inventory.setQuantity(1);
+        orderItem.setQuantity(1);
 
         when(orderItemRepository.remove(orderItem)).thenReturn(1L);
         when(orderItemServiceMock.exists(orderItem)).thenReturn(true);
+        when(inventoryService.findByGame(orderItem.getGame())).thenReturn(inventory);
+        when(inventoryService.exists(inventory)).thenReturn(true);
         Long removedId = helperOrderService.removeOrderItem(orderItem);
 
         assertEquals(1L, removedId);

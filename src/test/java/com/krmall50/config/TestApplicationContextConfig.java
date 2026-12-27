@@ -18,7 +18,9 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.sql.DataSource;
 
 @Configuration
-@ComponentScan(basePackages = "com.krmall50")
+@ComponentScan(basePackages = "com.krmall50",
+        excludeFilters =
+                {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = {ApplicationContextConfig.class, DatabaseConfig.class, HibernateConfig.class})})
 @EnableTransactionManagement
 @EnableAspectJAutoProxy
 public class TestApplicationContextConfig {
