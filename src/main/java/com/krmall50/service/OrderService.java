@@ -97,9 +97,6 @@ public class OrderService {
 
         return orderRepository.update(order);
     }
-    public Long deleteOrder(Order order){
-        return orderRepository.remove(order);
-    }
     public List<Order> findAll(){
         return orderRepository.findAll();
     }

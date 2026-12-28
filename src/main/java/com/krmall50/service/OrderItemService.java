@@ -56,23 +56,27 @@ public class OrderItemService {
 
     public Long update(OrderItem orderItem){
         if(!exists(orderItem)) return null;
+        if (orderItem.getQuantity() < 0) return null;
 
-        OrderItem orderItem1 = orderItemRepository.find(orderItem.getId());
-        Game oldGame = orderItem1.getGame();
+        OrderItem oldOrderItem = orderItemRepository.find(orderItem.getId());
+        Game oldGame = oldOrderItem.getGame();
+        boolean gameChanged = !Objects.equals(oldGame.getId(), orderItem.getGame().getId());
 
-        Inventory inventory = inventoryService.findByGame(orderItem.getGame());
-
-        if (inventory == null) return null;
-        if (inventory.getQuantity() <= 0) return null;
-
-        int quantity = inventory.getQuantity() - orderItem.getQuantity();
-        if(quantity < 0) return null;
-
-        if (Objects.equals(oldGame.getId(), orderItem.getGame().getId())) {
+        if (gameChanged) {
             Inventory oldInventory = inventoryService.findByGame(oldGame);
-            oldInventory.setQuantity(oldInventory.getQuantity() + orderItem1.getQuantity());
+            if (!inventoryService.exists(oldInventory)) return null;
+            oldInventory.setQuantity(oldInventory.getQuantity() + oldOrderItem.getQuantity());
             inventoryService.update(oldInventory);
         }
+
+        Inventory inventory = inventoryService.findByGame(orderItem.getGame());
+        if (inventory == null) return null;
+
+        int quantity;
+        if (gameChanged) quantity = inventory.getQuantity() - orderItem.getQuantity();
+        else quantity = (inventory.getQuantity() + oldOrderItem.getQuantity()) - orderItem.getQuantity();
+
+        if(quantity < 0) return null;
 
         inventory.setQuantity(quantity);
         inventoryService.update(inventory);
