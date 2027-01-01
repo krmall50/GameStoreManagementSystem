@@ -19,7 +19,7 @@ The project was developed to practice enterprise Java development concepts, incl
 | JUnit 5 | Automated testing |
 | Mockito | Mocking and unit testing |
 
-**Note:** This project uses Spring Core, not Spring Boot.
+This project uses Spring Core, not Spring Boot.
 
 ## Features
 
